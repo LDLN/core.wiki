@@ -232,6 +232,20 @@ PATH=$PATH:$NODE_JS_HOME/bin
 
 NOTE: May need to add node paths permanently.
 
+npm by default uses an https registry, which doesn't work on the Pi 2 (presumably because of something to do with its trusted certificate authorities list). This can be easily resolved by simply switching to the http version:
+
+```
+npm config set registry http://registry.npmjs.org/
+```
+
+Or you can simply set ssl strict validation to false for npm: 
+
+```
+npm config set strict-ssl false
+```
+
+Each of these adds a line to `~/.npmrc` which is read each time npm starts.
+
 
 ####Installing on Ubuntu or Debian
 
