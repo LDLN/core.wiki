@@ -13,6 +13,10 @@ This document provides step-by-step instructions on configuring a Raspberry Pi 2
 - Ethernet cable
 - Micro-USB power cable
 
+###Recommended Micro SD Cards
+
+_TODO_
+
 ##Initial Flash
 
 1. Download a fresh Rasbian image: http://downloads.raspberrypi.org/raspbian_latest
