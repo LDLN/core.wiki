@@ -232,11 +232,21 @@ NOTE: May need to add node paths permanently.
 
 ####Installing on Ubuntu or Debian
 
+You can get the latest version of node this way:
+
 ```
-sudo apt-get install nodejs nodejs-legacy
+curl -sL https://deb.nodesource.com/setup | sudo bash -
+sudo apt-get update
+sudo apt-get install nodejs npm
 ```
 
-See: https://github.com/mapbox/node-sqlite3/issues/256
+```
+sudo apt-get install nodejs-legacy
+```
+
+Sources: 
+https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ubuntu-14-04-server
+https://github.com/mapbox/node-sqlite3/issues/256
 
 
 ###Install sqlite3
