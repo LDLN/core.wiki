@@ -124,6 +124,28 @@ You might want to consider setting a custom size if you are creating a base imag
 1. sudo make
 1. sudo make install
 
+This is a useful tip for debugging: http://unix.stackexchange.com/a/123515
+
+Need to create `/etc/default/hostapd` to enable hostapd on boot
+
+```
+sudo nano /etc/default/hostapd
+```
+
+Put in:
+
+```
+RUN_DAEMON="yes"
+DAEMON_CONF="/etc/hostapd/hostapd.conf"
+DAEMON_OPTS="-dd"
+```
+
+To ensure it runs on boot:
+
+```
+sudo update-rc.d hostapd defaults
+```
+
 ##Configure the Access Point
 
 1. Edit the DHCPD config file
