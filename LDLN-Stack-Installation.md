@@ -243,9 +243,6 @@ sudo apt-get update
 sudo apt-get install nodejs npm
 ```
 
-```
-sudo apt-get install nodejs-legacy
-```
 
 Sources: 
 https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ubuntu-14-04-server
