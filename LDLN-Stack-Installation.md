@@ -2,7 +2,7 @@
 
 These are instructions for installing the LDLN software stack to a single machine.
 
-If you are setting up LDLN for development purposes, try using the Vagrant setup: https://github.com/LDLN/vagrant-dev
+If you are setting up LDLN for development purposes, we suggest using Vagrant: https://github.com/LDLN/vagrant-dev
 
 ##Install Golang
 
