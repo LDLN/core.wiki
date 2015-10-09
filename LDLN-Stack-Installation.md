@@ -28,7 +28,7 @@ Reboot system in the dialog or manually reboot:
   
 ###Get Go Binary
 
-####Raspberry Pi Install
+####Installing on Raspberry Pi
 These are instructions for installing go1.4.2.
 
 ```
@@ -136,11 +136,11 @@ sudo $GOPATH/bin/serial-server
 
 MongoDb will need to be installed on the same host as the LDLN stack.  There are many ways to do it. See: http://docs.mongodb.org/manual/installation/.  Journaling must be enabled for MongoDB to recover after a hard shutdown (which is usually the case for Raspberry Pis).
 
-###Raspberry Pi 2 Instructions: 
+###Installing on Raspberry Pi 2: 
 http://andyfelong.com/2015/02/mongodb-on-the-raspberry-pi-2/
 (executables link at the bottom)
 
-###Raspberry Pi 1 Instructions:
+###Installing on Raspberry Pi 1:
  - Download binary:
 ```
 wget http://www.widriksson.com/wp-content/uploads/2014/02/mongodb-rpi_20140207.zip
