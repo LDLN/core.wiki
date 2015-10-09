@@ -92,7 +92,7 @@ go get github.com/ldln/websocket-client
 go get github.com/ldln/serial-server
 ```
 
-If you get a message saying "no buildable Go source files" when getting ldln/core or ldln/web-app, you can ignore that message. ldln/core does not need to built as a separate program, and ldln/web-app has a special build process.
+If you get a message saying "no buildable Go source files" when getting ldln/core or ldln/web-app, you can ignore that message. ldln/core does not need to be built, and ldln/web-app has a special build process.
 
 ###Build LDLN Web App Application
 
