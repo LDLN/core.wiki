@@ -70,7 +70,7 @@ sudo apt-get install gcc libc6-dev git mercurial bzr -y
 ```
 
 
-###Get Go Libraries
+###Go Get Libraries
 
 Required Libraries: 
 ```
