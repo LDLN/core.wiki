@@ -105,8 +105,13 @@ revel build github.com/ldln/web-app /home/pi/go/bin/web-app
 ###Run LDLN Go Applications
 
 ```
+# run web app
 sudo $GOPATH/bin/web-app/run.sh
+
+# run other programs
 sudo $GOPATH/bin/websocket-server
+sudo $GOPATH/bin/websocket-client
+sudo $GOPATH/bin/serial-server
 ```
 
 
