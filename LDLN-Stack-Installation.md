@@ -274,6 +274,11 @@ npm install
 Start it:
 
 ```
+./index.js start
+```
+
+You can set the host to listen on like this:
+```
 ./index.js start --host 192.168.0.1
 ```
 
