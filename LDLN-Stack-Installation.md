@@ -320,18 +320,6 @@ Put in:
 # Description: Enable service provided by daemon.
 ## END INIT INFO
 
-# start access point
-service hostapd start
-
-# bring up the wi-fi, otherwise the dhcp server errors out
-ifup wlan0
-
-# bring up ethernet interface
-ifup eth0
-
-# start dhcp
-service isc-dhcp-server start
-
 # start the avahi/bonjour server
 service avahi-daemon start
 
@@ -344,9 +332,6 @@ service avahi-daemon start
 /home/pi/node-v0.10.2-linux-arm-pi/bin/node /home/pi/tilestream/index.js start --host 192.168.0.1 --tiles=/home/pi/tilestream/tiles
 
 ```
-
-TODO: Add landline web socket application and revel web application to startup script.
-
 
  - Make executable and add to startup:
 
