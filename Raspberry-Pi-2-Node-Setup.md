@@ -206,6 +206,46 @@ You can check the iptables by running:
 See: https://github.com/LDLN/landline-basestation/wiki/LDLN-Stack-Installation
 
 
+##Create Start Up Script
+
+    sudo nano /etc/init.d/access-point.sh
+
+Put in:
+
+```
+#!/bin/bash
+## BEGIN INIT INFO
+# Provides: some_name
+# Required-Start: $remote_fs $syslog
+# Required-Stop: $remote_fs $syslog
+# Default-Start: 2 3 4 5
+# Default-Stop: 0 1 6
+# Short-Description: Start access point daemons at boot time
+# Description: Enable service provided by daemon.
+## END INIT INFO
+
+# start access point
+service hostapd start
+
+# bring up the wi-fi, otherwise the dhcp server errors out
+ifup wlan0
+
+# bring up ethernet interface
+ifup eth0
+
+# start dhcp
+service isc-dhcp-server start
+```
+
+ - Make executable and add to startup:
+
+
+        sudo chmod +x /etc/init.d/access-point.sh
+        sudo update-rc.d access-point.sh defaults
+
+ - Test to ensure it works:
+
+        sudo /etc/init.d/access-point.sh
 
 
 ##Final Cleanup
