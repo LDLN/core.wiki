@@ -114,8 +114,8 @@ sudo $GOPATH/bin/websocket-client
 sudo $GOPATH/bin/serial-server
 ```
 
- - web-app should be running on port 80 for production, or 9000 for development.  
- - websocket-server should be running on 8080
+ - web-app should be listening on port 80 for production, or 9000 for development.  
+ - websocket-server should be listening on port 8080
 
 
 
