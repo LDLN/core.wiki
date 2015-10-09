@@ -24,6 +24,8 @@ Reboot system in the dialog or manually reboot:
   
 ###Get Go Binary
 
+####Pi Install
+These are instructions for installing go1.4.2.
 
 ```
 cd
