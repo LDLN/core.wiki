@@ -1,0 +1,341 @@
+#Introduction
+
+##Install Golang
+
+###Configure Memory Split on a Raspberry Pi
+
+Why?
+
+> Compiling and linking Go programs can consume over 100mb of ram so it is recommended that the memory split be adjusted in favor of the main processor, at least while working with Go code. The Raspbian distribution makes this very easy with the raspi-config utility.
+
+**Source:** http://dave.cheney.net/2012/09/25/installing-go-on-the-raspberry-pi
+
+    sudo raspi-config
+  
+Go to: **Advanced Options > Memory Split**
+  
+Allocate 16MB to GPU/Video Core and the rest to the CPU
+  
+Reboot system in the dialog or manually reboot:
+  
+    sudo shutdown -r now
+  
+
+  
+###Get Go Binary
+
+
+```
+cd
+wget http://dave.cheney.net/paste/go1.4.2.linux-arm~multiarch-armv6-1.tar.gz
+sudo tar -C /usr/local -xzf go1.4.2.linux-arm~multiarch-armv6-1.tar.gz
+```
+
+As pi user:
+```
+mkdir $HOME/go
+export PATH=$PATH:/usr/local/go/bin
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
+
+```
+
+Add paths to .profile:
+
+```
+nano ~/.profile
+```
+
+Add:
+
+```
+export PATH=$PATH:/usr/local/go/bin
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
+```
+
+
+**Sources:**
+
+http://dave.cheney.net/2012/09/25/installing-go-on-the-raspberry-pi
+http://dave.cheney.net/unofficial-arm-tarballs
+http://golang.org/doc/install
+http://golang.org/doc/code.html
+
+
+###Get Go Prerequisites
+
+```
+sudo apt-get install gcc libc6-dev git mercurial bzr -y 
+```
+
+
+###Get Go Libraries
+
+Required Libraries: 
+```
+go get github.com/revel/cmd/revel
+go get code.google.com/p/go.crypto/bcrypt
+go get github.com/nu7hatch/gouuid
+go get labix.org/v2/mgo
+go get code.google.com/p/go.net/websocket
+go get github.com/gorilla/websocket
+go get github.com/hashicorp/mdns
+```
+
+LDLN Stack:
+```
+go get github.com/ldln/core
+go get github.com/ldln/web-app
+go get github.com/ldln/websocket-server
+go get github.com/ldln/websocket-client
+go get github.com/ldln/serial-server
+```
+
+###Build LDLN Go Application
+
+```
+cd /home/pi/go/src
+go install github.com/ldln/landline-basestation/ws
+revel build github.com/ldln/landline-basestation /home/pi/go/bin/landline-basestation-prod
+```
+
+
+###Run LDLN Go Applications
+
+```
+revel run github.com/ldln/landline-basestation -prod
+ws
+```
+
+
+
+
+
+
+##Install MongoDB
+
+http://docs.mongodb.org/manual/installation/
+
+###Pi 2 Instructions: 
+http://andyfelong.com/2015/02/mongodb-on-the-raspberry-pi-2/
+(executables link at the bottom)
+
+###Pi 1 Instructions:
+ - Download binary:
+```
+wget http://www.widriksson.com/wp-content/uploads/2014/02/mongodb-rpi_20140207.zip
+unzip mongodb-rpi_20140207.zip
+```
+
+ - Create mongo user, create directories, and configure startup:
+```
+sudo su
+adduser --firstuid 100 --ingroup nogroup --shell /etc/false --disabled-password --gecos "" --no-create-home mongodb
+
+cp -R mongodb-rpi/mongo /opt
+chmod +x /opt/mongo/bin/*
+
+mkdir /var/log/mongodb 
+chown mongodb:nogroup /var/log/mongodb
+
+mkdir /var/lib/mongodb
+chown mongodb:nogroup /var/lib/mongodb
+
+cp mongodb-rpi/debian/init.d /etc/init.d/mongod
+cp mongodb-rpi/debian/mongodb.conf /etc/
+
+ln -s /opt/mongo/bin/mongod /usr/bin/mongod
+chmod u+x /etc/init.d/mongod
+```
+
+ - Add startup scripts
+```
+update-rc.d mongod defaults
+```
+
+ - Enable journaling in the startup script:
+```
+sudo nano /etc/init.d/mongod
+```
+
+ - Find `DAEMON_OPTS` and add `--journal`:
+```
+DAEMON_OPTS="$DAEMON_OPTS --journal"
+```
+
+ - Start Scripts
+```
+/etc/init.d/mongod start
+```
+
+
+
+- Create landline database
+
+```
+/opt/mongo/bin/mongo
+
+> use landline
+> exit
+```
+
+- View MongoDB stats page: http://192.168.0.1:28017/
+
+
+**Source:**
+http://www.widriksson.com/install-mongodb-raspberrypi/
+
+
+
+
+
+##Install Map Tile Server
+
+
+###Install Node
+
+Source: 
+http://joshondesign.com/2013/10/23/noderpi
+
+
+```
+wget http://nodejs.org/dist/v0.10.2/node-v0.10.2-linux-arm-pi.tar.gz
+tar -xvzf node-v0.10.2-linux-arm-pi.tar.gz
+node-v0.10.2-linux-arm-pi/bin/node --version
+
+NODE_JS_HOME=/home/pi/node-v0.10.2-linux-arm-pi 
+PATH=$PATH:$NODE_JS_HOME/bin 
+```
+
+NOTE: May need to add node paths permanently.
+
+
+####Installing on Ubuntu or Debian
+
+```
+sudo apt-get install nodejs nodejs-legacy
+```
+
+See: https://github.com/mapbox/node-sqlite3/issues/256
+
+
+###Install sqlite3
+
+You'll probably want to stop the Play! app and MySQL before you do this, or you might have compile errors.
+
+```
+npm install sqlite3
+```
+
+
+
+###Install Tilestream
+
+
+Source: 
+https://github.com/mapbox/tilestream
+
+```
+git clone https://github.com/mapbox/tilestream.git
+cd tilestream
+npm install
+```
+
+Start it:
+
+```
+./index.js start --host 192.168.0.1
+```
+
+
+###Install Map Tiles
+
+You will have to create MBTiles.  It is a painful and tedious process, and you can learn how to do it here: http://phab.ldln.co/w/mapping/
+
+Then upload those tiles:
+
+```
+mkdir /home/pi/tilestream/tiles
+```
+
+
+##Install Avahi
+
+  sudo apt-get update
+  sudo apt-get install libnss-mdns
+
+
+
+Then configure `/etc/avahi/services/ldln.service`:
+ - sudo nano /etc/avahi/services/ldln.service
+
+  <?xml version="1.0" standalone='no'?><!--*-nxml-*-->
+  <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+  <service-group>
+          <name replace-wildcards="yes">LDLN Basestation on %h</name>
+          <service>
+                  <type>_http._tcp</type>
+                  <port>8080</port>
+          </service>
+  </service-group>
+
+Restart avahi daemon:
+
+  sudo /etc/init.d/avahi-daemon restart
+
+
+##Create Start Up Script
+
+    sudo nano /etc/init.d/apd_startup.sh
+
+Put in:
+
+```
+#!/bin/bash
+## BEGIN INIT INFO
+# Provides: some_name
+# Required-Start: $remote_fs $syslog
+# Required-Stop: $remote_fs $syslog
+# Default-Start: 2 3 4 5
+# Default-Stop: 0 1 6
+# Short-Description: Start access point daemons at boot time
+# Description: Enable service provided by daemon.
+## END INIT INFO
+
+# start access point
+service hostapd start
+
+# bring up the wi-fi, otherwise the dhcp server errors out
+ifup wlan0
+
+# bring up ethernet interface
+ifup eth0
+
+# start dhcp
+service isc-dhcp-server start
+
+# start the avahi/bonjour server
+service avahi-daemon start
+
+# start the precompiled landline server
+#V1 #/home/pi/landline-server/co.whatisuplabs.ldln/lib/play/play start /home/pi/landline-server/co.whatisuplabs.ldln -Dprecompiled=true
+/home/pi/go/bin/landline-basestation-prod/run.sh &
+/home/pi/go/bin/ws &
+
+# start tilestream
+/home/pi/node-v0.10.2-linux-arm-pi/bin/node /home/pi/tilestream/index.js start --host 192.168.0.1 --tiles=/home/pi/tilestream/tiles
+
+```
+
+TODO: Add landline web socket application and revel web application to startup script.
+
+
+ - Make executable and add to startup:
+
+    sudo chmod +x /etc/init.d/apd_startup.sh
+    sudo update-rc.d apd_startup.sh defaults
+
+ - Test to ensure it works:
+
+    sudo /etc/init.d/apd_startup.sh
