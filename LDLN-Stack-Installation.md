@@ -92,12 +92,11 @@ go get github.com/ldln/websocket-client
 go get github.com/ldln/serial-server
 ```
 
-###Build LDLN Go Application
+###Build LDLN Web App Application
 
 ```
 cd /home/pi/go/src
-go install github.com/ldln/landline-basestation/ws
-revel build github.com/ldln/landline-basestation /home/pi/go/bin/landline-basestation-prod
+revel build github.com/ldln/web-app /home/pi/go/bin/web-app
 ```
 
 
