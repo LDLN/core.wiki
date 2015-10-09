@@ -334,9 +334,10 @@ TODO: Add landline web socket application and revel web application to startup s
 
  - Make executable and add to startup:
 
-    sudo chmod +x /etc/init.d/ldln.sh
-    sudo update-rc.d ldln.sh defaults
+
+        sudo chmod +x /etc/init.d/ldln.sh
+        sudo update-rc.d ldln.sh defaults
 
  - Test to ensure it works:
 
-    sudo /etc/init.d/ldln.sh
+        sudo /etc/init.d/ldln.sh
