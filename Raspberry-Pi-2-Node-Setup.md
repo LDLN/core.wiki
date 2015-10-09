@@ -250,8 +250,8 @@ Put in:
 # Description: Enable service provided by daemon.
 ## END INIT INFO
 
-# start access point
-service hostapd start
+# start access point - is this still needed?
+# service hostapd start
 
 # bring up the wi-fi, otherwise the dhcp server errors out
 ifup wlan0
