@@ -103,8 +103,8 @@ revel build github.com/ldln/web-app /home/pi/go/bin/web-app
 ###Run LDLN Go Applications
 
 ```
-revel run github.com/ldln/landline-basestation -prod
-ws
+$GOPATH/bin/web-app/run.sh
+$GOPATH/bin/websocket-server
 ```
 
 
