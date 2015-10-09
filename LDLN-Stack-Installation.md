@@ -83,7 +83,7 @@ go get github.com/gorilla/websocket
 go get github.com/hashicorp/mdns
 ```
 
-LDLN Stack:
+LDLN Packages:
 ```
 go get github.com/ldln/core
 go get github.com/ldln/web-app
