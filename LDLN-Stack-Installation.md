@@ -6,6 +6,8 @@ If you are setting up LDLN for development purposes, we suggest using Vagrant: h
 
 ##Install Golang
 
+Here's a nice resource for which version of golang to install based on your pi: http://dave.cheney.net/unofficial-arm-tarballs
+
 ###Configure Memory Split on a Raspberry Pi
 
 Why?
