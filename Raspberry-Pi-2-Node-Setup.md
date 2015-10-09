@@ -1,0 +1,223 @@
+##Intro
+
+This document provides step-by-step instructions on configuring a Raspberry Pi 2 into a Wi-Fi access point running a LDLN node. All setup is done remotely, no monitor, keyboard or mouse is required.
+
+**This list assumes you're using a Mac, something like OS X 10.8+. Using Windows or Linux shouldn't be a big difference.**
+
+##Requirements
+
+- OS X Computer with Ethernet port
+- Micro SD card reader
+- Raspberry Pi 2
+- Wi-FI USB dongle (tested with https://www.adafruit.com/products/814)
+- Ethernet cable
+- Micro-USB power cable
+
+##Initial Flash
+
+1. Download a fresh Rasbian image: http://downloads.raspberrypi.org/raspbian_latest
+1. Download ApplePi-Baker: http://www.tweaking4all.com/downloads/raspberrypi/ApplePi-Baker.zip
+-- This will allow you to flash the image easily, there's a few different ways, this is the easiest
+1. Flash the image to the card using the "IMG Recipe" section, do NOT use the "NOOBS" section
+
+
+##Connecting to the Pi to Configure
+
+There a few ways to connect your computer to the Pi.
+
+###Connect to Pi through Ethernet
+
+1. Once card is flashed and mounted on the machine open "cmdline.txt"
+1. Add "ip=192.168.2.1" to the end of the list of commands
+1. Save the file clicking "yes" to any weird warnings that pop up
+1. Assemble the Pi with the newly flashed card and Wi-Fi dongle
+1. Connect the Ethernet cable to your computer and the Pi
+1. Set your computer's Ethernet device to a static IP of 192.168.2.2
+1. Plug in and boot up the Pi
+1. On your computer open up the terminal
+1. SSH into the Pi with username "pi" and password "raspberry"
+
+    ssh pi@192.168.2.2
+
+**Connect the Pi to a local Wi-Fi network:**
+
+_You only need to do this if you Pi is not already connected to the internet via ethernet_
+    	
+1. sudo nano /etc/network/interfaces
+1. Replace the content of the file with the following (replacing the appropriate SSID and password):
+
+    	auto lo
+    	
+    	iface lo inet loopback
+    	allow-hotplug eth0
+    	iface eth0 inet dhcp
+    	
+    	allow-hotplug wlan0
+    	iface wlan0 inet dhcp
+    	wpa-ssid "**SSID**"
+    	wpa-psk "**PASSWORD**"
+
+
+1. sudo ifdown wlan0
+1. sudo ifup wlan0
+--- If you cannot get an IP address assigned check the SSID and password again, this seems to be the main problem
+1. confirm you can see the wider Internet
+--- ping www.google.com
+
+###Shared connection through laptop tethering
+
+**Reason**
+This is useful if you're tethering your laptop through a bluetooth or wired internet connection.
+
+**Method**
+
+1. Connect mac to internet via some way that's not direct ethernet or Wi-Fi
+1. Turn on Wi-Fi internet sharing in System Preferences -> Sharing, make the network settings something pretty simple
+1. SSH to the Pi through ethernet using the steps above
+1. Set up the /etc/interface/networking file to connect to the Wi-Fi network your computer is creating
+1. Follow the steps laied out.
+
+
+###Direct Ethernet Connection To Router
+
+If you can plug your Pi directly into a router with internet access, use this method
+
+**Reason**
+Simpler setup and easier testing because you don't need to direct connect through your computer
+
+**Method**
+
+1. Instead of connecting ethernet to your computer and the Pi, connect the Pi directly to an available ethernet port on your router
+1. Examine your router's DHCP table to determine which address the Pi has been assigned
+1. SSH in through the Pi's IP
+
+**Potential Issues**
+
+- Public or workplace networks may firewall each individual device and you won't be able to SSH between the devices
+- If you don't have access to the DHCP logs you can't tell which IP the Pi has been assigned (unless you can plug in a monitor and log in directly)
+
+
+##Expand Filesystem
+
+**Fulfill all unused portion of the disk:**
+ - sudo raspi-config
+ - And do the first option and reboot.
+
+**OR Set a custom partition size:**
+https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition
+
+You might want to consider setting a custom size if you are creating a base image.
+
+##Install Packages
+
+1. sudo apt-get update
+1. sudo apt-get install isc-dhcp-server libnss-mdns libssl-dev openssl
+1. install hostapd
+1. Download hostapd: wget https://github.com/jenssegers/RTL8188-hostapd/archive/v1.1.tar.gz
+   1. See all releases: https://github.com/jenssegers/RTL8188-hostapd/releases
+1. tar -zxvf v1.1.tar.gz
+1. cd RTL8188-hostapd-1.1/hostapd
+1. sudo make
+1. sudo make install
+
+##Configure the Access Point
+
+1. Edit the DHCPD config file
+1. sudo nano /etc/dhcp/dhcpd.conf
+1. comment out the following two lines
+--- option domain-name "example.org";
+--- option domain-name-servers ns1.example.org, ns2.example.org;
+1. uncomment the following line
+--- #authoritative
+1. at the end of the file add the following
+
+
+```
+subnet 192.168.0.0 netmask 255.255.255.0 {
+ range 192.168.0.10 192.168.0.150;
+ option broadcast-address 192.168.0.255;
+ option routers 192.168.0.1;
+ default-lease-time 600;
+ max-lease-time 7200;
+ option domain-name "local-network";
+ option domain-name-servers 8.8.8.8, 8.8.4.4;
+}
+```
+
+##Setup IPv4 Forwarding
+
+1. sudo nano /etc/default/isc-dhcp-server
+1. add line to the end of the file
+
+          INTERFACES="wlan0"
+
+1. sudo nano /etc/sysctl.conf
+1. uncomment line starting with "#net.ipv4.ip_forward=1"
+
+##Configure Network Interface
+
+1. sudo ifdown wlan0
+1. sudo nano /etc/network/interfaces
+1. replace file with the following
+
+```
+auto lo
+
+iface lo inet loopback
+iface eth0 inet dhcp
+
+post-up /sbin/iptables-restore < /etc/iptables-up.rules
+
+allow-hotplug wlan0
+iface wlan0 inet static
+address 192.168.0.1
+netmask 255.255.255.0
+```
+
+##Configure Settings For Access Point Network
+1. sudo nano /etc/hostapd/hostapd.conf
+1. edit line starting with "ssid=" to "ssid=LDLN"
+1. edit line starting with "wpa_passphrase=" to "wpa_passphrase=landline"
+
+##iptables Forwarding and Logging
+
+1. sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
+1. sudo ifup wlan0
+1. sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+1. sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+1. sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
+1. sudo su
+1. iptables-save > /etc/iptables-up.rules
+
+
+You can check the iptables by running:
+ - iptables-save
+
+
+
+##Start Services
+1. sudo service isc-dhcp-server start
+1. sudo service hostapd start
+
+**The Wi-Fi network "LDLN" should now be visible if you look for it**
+
+##Install LDLN Software Stack
+
+See: https://github.com/LDLN/landline-basestation/wiki/LDLN-Stack-Installation
+
+
+
+
+##Final Cleanup
+1. Reboot
+-- sudo shutdown -r now
+
+
+
+#Future Updates For This File
+- Create instruction to download source files, copy them to the Pi and install locally.
+-- This will be a way to setup from a usb stick or a direct file copy so the Pi never needs to touch the internet itself
+
+#Notes
+##Sources
+http://raspberrypihq.com/how-to-turn-a-raspberry-pi-into-a-wifi-router/
