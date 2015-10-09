@@ -320,9 +320,9 @@ service isc-dhcp-server start
 service avahi-daemon start
 
 # start the precompiled landline server
-#V1 #/home/pi/landline-server/co.whatisuplabs.ldln/lib/play/play start /home/pi/landline-server/co.whatisuplabs.ldln -Dprecompiled=true
-/home/pi/go/bin/landline-basestation-prod/run.sh &
-/home/pi/go/bin/ws &
+/home/pi/go/bin/web-app/run.sh &
+/home/pi/go/bin/websocket-server &
+/home/pi/go/bin/websocket-client &
 
 # start tilestream
 /home/pi/node-v0.10.2-linux-arm-pi/bin/node /home/pi/tilestream/index.js start --host 192.168.0.1 --tiles=/home/pi/tilestream/tiles
