@@ -269,6 +269,7 @@ mkdir /home/pi/tilestream/tiles
 Then configure `/etc/avahi/services/ldln.service`:
  - sudo nano /etc/avahi/services/ldln.service
 
+```
   <?xml version="1.0" standalone='no'?><!--*-nxml-*-->
   <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
   <service-group>
@@ -278,6 +279,7 @@ Then configure `/etc/avahi/services/ldln.service`:
                   <port>8080</port>
           </service>
   </service-group>
+```
 
 Restart avahi daemon:
 
@@ -286,7 +288,7 @@ Restart avahi daemon:
 
 ##Create Start Up Script
 
-    sudo nano /etc/init.d/apd_startup.sh
+    sudo nano /etc/init.d/ldln.sh
 
 Put in:
 
@@ -332,9 +334,9 @@ TODO: Add landline web socket application and revel web application to startup s
 
  - Make executable and add to startup:
 
-    sudo chmod +x /etc/init.d/apd_startup.sh
-    sudo update-rc.d apd_startup.sh defaults
+    sudo chmod +x /etc/init.d/ldln.sh
+    sudo update-rc.d ldln.sh defaults
 
  - Test to ensure it works:
 
-    sudo /etc/init.d/apd_startup.sh
+    sudo /etc/init.d/ldln.sh
