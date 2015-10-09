@@ -106,6 +106,8 @@ revel build github.com/ldln/web-app /home/pi/go/bin/web-app
 
 ###Run LDLN Go Applications
 
+MongoDB will need to be installed on the local machine before these can run.
+
 ```
 # run web app
 sudo $GOPATH/bin/web-app/run.sh
