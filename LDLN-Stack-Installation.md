@@ -128,11 +128,11 @@ sudo $GOPATH/bin/serial-server
 
 http://docs.mongodb.org/manual/installation/
 
-###Pi 2 Instructions: 
+###Raspberry Pi 2 Instructions: 
 http://andyfelong.com/2015/02/mongodb-on-the-raspberry-pi-2/
 (executables link at the bottom)
 
-###Pi 1 Instructions:
+###Raspberry Pi 1 Instructions:
  - Download binary:
 ```
 wget http://www.widriksson.com/wp-content/uploads/2014/02/mongodb-rpi_20140207.zip
