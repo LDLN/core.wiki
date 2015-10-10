@@ -216,11 +216,49 @@ http://www.widriksson.com/install-mongodb-raspberrypi/
 
 ##Install Map Tile Server
 
+You can either install Tilestream or Tilestache.  Tilestream has problems building on a Raspberry Pi.
 
-###Install Node
+###Install Tilestache
+
+```
+# get pip (if you don't already have it)
+sudo easy_install pip
+
+# install tilestashe
+sudo pip install TileStache
+```
+
+Create a config file `sudo nano /home/pi/tilestache.cfg`
+
+```
+{
+  "cache":
+  {
+    "name": "Disk",
+    "path": "/tmp/stache",
+    "umask": "0000"
+  },
+  "layers":
+  {
+    "LDLNNYC":
+    {
+        "provider": {
+                "name": "mbtiles",
+                "tileset": "/home/pi/LDLNNYC.mbtiles"
+        }
+    }
+  }
+}
+```
+
+In the example, maptiles file is: `/home/pi/LDLNNYC.mbtiles`
+
+###Install Tilestream
+
+####Install Node
 
 
-####Installing on Raspberry Pi
+#####Installing on Raspberry Pi
 
 ```
 wget http://node-arm.herokuapp.com/node_latest_armhf.deb
@@ -247,7 +285,7 @@ npm config set strict-ssl false
 Each of these adds a line to `~/.npmrc` which is read each time npm starts.
 
 
-####Installing on Ubuntu or Debian
+#####Installing on Ubuntu or Debian
 
 You can get the latest version of node this way:
 
@@ -263,7 +301,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ub
 https://github.com/mapbox/node-sqlite3/issues/256
 
 
-###Install sqlite3
+####Install sqlite3
 
 ```
 npm install sqlite3
@@ -271,7 +309,7 @@ npm install sqlite3
 
 This might take a long time.
 
-###Install Tilestream
+####Install Tilestream
 
 
 Source: 
@@ -295,7 +333,7 @@ You can set the host to listen on like this:
 ```
 
 
-###Install Map Tiles
+####Install Map Tiles
 
 You will have to create MBTiles.  It is a painful and tedious process, and you can learn how to do it here: http://phab.ldln.co/w/mapping/
 
@@ -354,14 +392,16 @@ Put in:
 # start the avahi/bonjour server
 service avahi-daemon start
 
-# start the precompiled landline server
+# start LDLN components
 /home/pi/go/bin/web-app/run.sh &
 /home/pi/go/bin/websocket-server &
 /home/pi/go/bin/websocket-client &
 
-# start tilestream
+# start tilestream (if you did this)
 /home/pi/node-v0.10.2-linux-arm-pi/bin/node /home/pi/tilestream/index.js start --host 192.168.0.1 --tiles=/home/pi/tilestream/tiles
 
+# start tilestache (if you did this)
+/usr/local/bin/tilestache-server.py --config /home/pi/tilestache.cfg --ip 0.0.0.0 --port 8888
 ```
 
  - Make executable and add to startup:
