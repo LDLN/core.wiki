@@ -373,3 +373,13 @@ service avahi-daemon start
  - Test to ensure it works:
 
         sudo /etc/init.d/ldln.sh
+
+#Updating 
+
+Get latest:
+
+```
+go get -u all
+```
+
+Then rebuild
