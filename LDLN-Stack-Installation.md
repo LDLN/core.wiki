@@ -89,6 +89,7 @@ go get labix.org/v2/mgo
 go get code.google.com/p/go.net/websocket
 go get github.com/gorilla/websocket
 go get github.com/hashicorp/mdns
+go get github.com/revel/modules/static
 ```
 
 LDLN Packages:
