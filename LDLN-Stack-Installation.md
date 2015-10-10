@@ -232,23 +232,6 @@ node -v
 Source: http://www.andrewconnell.com/blog/setup-node-js-on-raspberry-pi-2-b
 
 
-Or:
-
-```
-wget http://nodejs.org/dist/v0.10.2/node-v0.10.2-linux-arm-pi.tar.gz
-tar -xvzf node-v0.10.2-linux-arm-pi.tar.gz
-node-v0.10.2-linux-arm-pi/bin/node --version
-rm node-v0.10.2-linux-arm-pi.tar.gz
-
-NODE_JS_HOME=/home/pi/node-v0.10.2-linux-arm-pi 
-PATH=$PATH:$NODE_JS_HOME/bin 
-```
-
-Source: 
-http://joshondesign.com/2013/10/23/noderpi
-
-NOTE: May need to add node paths permanently.
-
 npm by default uses an https registry, which doesn't work on the Pi 2 (presumably because of something to do with its trusted certificate authorities list). This can be easily resolved by simply switching to the http version:
 
 ```
