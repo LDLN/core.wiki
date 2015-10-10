@@ -265,13 +265,11 @@ https://github.com/mapbox/node-sqlite3/issues/256
 
 ###Install sqlite3
 
-You'll probably want to stop the Play! app and MySQL before you do this, or you might have compile errors.
-
 ```
 npm install sqlite3
 ```
 
-
+This might take a long time.
 
 ###Install Tilestream
 
