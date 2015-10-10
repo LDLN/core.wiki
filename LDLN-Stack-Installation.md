@@ -253,6 +253,13 @@ Create a config file `sudo nano /home/pi/tilestache.cfg`
 
 In the example, maptiles file is: `/home/pi/LDLNNYC.mbtiles`
 
+To start up, you enter something like this below.  You will create this entry in the startup script later in this section.
+
+```
+/usr/local/bin/tilestache-server.py --config /home/pi/tilestache.cfg --ip 0.0.0.0 --port 8888
+```
+
+
 ###Install Tilestream
 
 ####Install Node
