@@ -222,9 +222,13 @@ http://www.widriksson.com/install-mongodb-raspberrypi/
 
 ####Installing on Raspberry Pi
 
-Source: 
-http://joshondesign.com/2013/10/23/noderpi
+```
+wget http://node-arm.herokuapp.com/node_latest_armhf.deb
+sudo dpkg -i node_latest_armhf.deb
+node -v
+```
 
+Or:
 
 ```
 wget http://nodejs.org/dist/v0.10.2/node-v0.10.2-linux-arm-pi.tar.gz
@@ -234,6 +238,9 @@ node-v0.10.2-linux-arm-pi/bin/node --version
 NODE_JS_HOME=/home/pi/node-v0.10.2-linux-arm-pi 
 PATH=$PATH:$NODE_JS_HOME/bin 
 ```
+
+Source: 
+http://joshondesign.com/2013/10/23/noderpi
 
 NOTE: May need to add node paths permanently.
 
