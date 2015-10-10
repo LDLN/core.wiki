@@ -225,6 +225,7 @@ http://www.widriksson.com/install-mongodb-raspberrypi/
 ```
 wget http://node-arm.herokuapp.com/node_latest_armhf.deb
 sudo dpkg -i node_latest_armhf.deb
+rm node_latest_armhf.deb
 node -v
 ```
 
@@ -234,6 +235,7 @@ Or:
 wget http://nodejs.org/dist/v0.10.2/node-v0.10.2-linux-arm-pi.tar.gz
 tar -xvzf node-v0.10.2-linux-arm-pi.tar.gz
 node-v0.10.2-linux-arm-pi/bin/node --version
+rm node-v0.10.2-linux-arm-pi.tar.gz
 
 NODE_JS_HOME=/home/pi/node-v0.10.2-linux-arm-pi 
 PATH=$PATH:$NODE_JS_HOME/bin 
