@@ -229,6 +229,9 @@ rm node_latest_armhf.deb
 node -v
 ```
 
+Source: http://www.andrewconnell.com/blog/setup-node-js-on-raspberry-pi-2-b
+
+
 Or:
 
 ```
