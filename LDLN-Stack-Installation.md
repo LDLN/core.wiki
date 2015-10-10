@@ -81,7 +81,9 @@ sudo apt-get install gcc libc6-dev git mercurial bzr -y
 ###Go Get Libraries
 
 Required Libraries: 
+
 ```
+go get github.com/revel/revel
 go get github.com/revel/cmd/revel
 go get code.google.com/p/go.crypto/bcrypt
 go get github.com/nu7hatch/gouuid
