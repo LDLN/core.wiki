@@ -274,6 +274,15 @@ service isc-dhcp-server start
         sudo /etc/init.d/access-point.sh
 
 
+##Change Hostname
+
+```
+sudo nano /etc/hosts
+sudo nano /etc/hostname
+sudo /etc/init.d/hostname.sh
+sudo reboot
+```
+
 ##Final Cleanup
 1. Reboot
 -- sudo shutdown -r now
