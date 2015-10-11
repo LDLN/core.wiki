@@ -430,4 +430,19 @@ Get latest:
 go get -u all
 ```
 
-Then rebuild
+Then rebuild:
+
+```
+cd /home/pi/go/src
+revel build github.com/ldln/web-app /home/pi/go/bin/web-app
+go install github.com/ldln/websocket-server
+go install github.com/ldln/websocket-client
+go install github.com/ldln/serial-server
+...
+```
+
+Then restart:
+
+```
+sudo reboot
+```
