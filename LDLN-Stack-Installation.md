@@ -343,12 +343,12 @@ You can set the host to listen on like this:
 
 ####Install Map Tiles
 
-You will have to create MBTiles.  It is a painful and tedious process, and you can learn how to do it here: http://phab.ldln.co/w/mapping/
+You will have to create MBTiles.  You can learn how to do it here: https://www.mapbox.com/blog/create-a-custom-map-of-your-city-in-30-minutes-with-tilemill-and-openstreetmap/
 
 Then upload those tiles:
 
 ```
-mkdir /home/pi/tilestream/tiles
+mkdir /home/pi/tiles
 ```
 
 
