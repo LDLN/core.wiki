@@ -244,14 +244,14 @@ Create a config file `sudo nano /home/pi/tilestache.cfg`
     {
         "provider": {
                 "name": "mbtiles",
-                "tileset": "/home/pi/LDLNNYC.mbtiles"
+                "tileset": "/home/pi/mbtiles/LDLNNYC.mbtiles"
         }
     }
   }
 }
 ```
 
-In the example, maptiles file is: `/home/pi/LDLNNYC.mbtiles`
+In the example, maptiles file is: `/home/pi/mbtiles/LDLNNYC.mbtiles`
 
 To start up, you enter something like this below.  You will create this entry in the startup script later in this section.
 
