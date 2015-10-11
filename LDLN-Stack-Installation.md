@@ -422,7 +422,7 @@ service avahi-daemon start
 
         sudo /etc/init.d/ldln.sh
 
-#Updating 
+#Updating LDLN Stack
 
 Get latest:
 
