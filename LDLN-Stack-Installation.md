@@ -345,10 +345,10 @@ You can set the host to listen on like this:
 
 You will have to create MBTiles.  You can learn how to do it here: https://www.mapbox.com/blog/create-a-custom-map-of-your-city-in-30-minutes-with-tilemill-and-openstreetmap/
 
-Then upload those tiles:
+Then upload `.mbtiles` here:
 
 ```
-mkdir /home/pi/tiles
+mkdir /home/pi/mbtiles
 ```
 
 
