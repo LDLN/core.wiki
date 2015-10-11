@@ -276,9 +276,14 @@ service isc-dhcp-server start
 
 ##Change Hostname
 
+Replace `raspberrypi` with `landline` in these files:
 ```
 sudo nano /etc/hosts
 sudo nano /etc/hostname
+```
+
+Commit the changes:
+```
 sudo /etc/init.d/hostname.sh
 sudo reboot
 ```
