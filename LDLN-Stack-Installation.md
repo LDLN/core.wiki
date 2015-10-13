@@ -222,7 +222,7 @@ You can either install Tilestream or Tilestache.  Tilestream has problems buildi
 
 ```
 # get pip (if you don't already have it)
-sudo easy_install pip
+sudo apt-get install python-pip
 
 # install tilestashe
 sudo pip install TileStache
