@@ -230,6 +230,9 @@ sudo apt-get install python2.7-dev
 
 # install tilestashe
 sudo pip install TileStache
+
+#note you may need to install the python 3.2 libraries. If so...
+sudo pip-3.2 install TileStache
 ```
 
 Create a config file `sudo nano /home/pi/tilestache.cfg`
