@@ -224,8 +224,9 @@ You can either install Tilestream or Tilestache.  Tilestream has problems buildi
 # get pip (if you don't already have it)
 sudo apt-get install python-pip
 
-# install jpeg library need by Pillow
+# install jpeg library need by Pillow and python-dev
 sudo apt-get install libjpeg-dev
+sudo apt-get install python2.7-dev
 
 # install tilestashe
 sudo pip install TileStache
