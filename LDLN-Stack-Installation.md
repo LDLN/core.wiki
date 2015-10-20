@@ -232,7 +232,8 @@ sudo apt-get install python2.7-dev
 sudo pip install TileStache
 
 #note: TileStache does not work on python 3.2. you may need to make and install the python 3.4 . If so...
-Follow these instructions: http://depado.markdownblog.com/2015-03-12-short-tutorial-raspbian-python3-4-rpi-gpio
+Follow these instructions: 
+http://depado.markdownblog.com/2015-03-12-short-tutorial-raspbian-python3-4-rpi-gpio
 
 ```
 
