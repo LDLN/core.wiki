@@ -139,6 +139,8 @@ sudo $GOPATH/bin/serial-server
 
 ##Install MongoDB
 
+If you are running Raspian Jessie, you can “apt-get install mongodb”.  This will result in an install of MongoDB v2.4.  Good enough for most uses and you get a working mongo shell 😉
+
 MongoDb will need to be installed on the same host as the LDLN stack.  There are many ways to do it. See: http://docs.mongodb.org/manual/installation/.  Journaling must be enabled for MongoDB to recover after a hard shutdown (which is usually the case for Raspberry Pis).
 
 ###Installing on Raspberry Pi 2: 
