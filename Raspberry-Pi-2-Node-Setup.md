@@ -229,7 +229,7 @@ You can check the iptables by running:
 
 ##Install LDLN Software Stack
 
-See: https://github.com/LDLN/landline-basestation/wiki/LDLN-Stack-Installation
+See: https://github.com/LDLN/core/wiki/LDLN-Stack-Installation
 
 
 ##Create Start Up Script
