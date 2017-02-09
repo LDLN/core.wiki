@@ -31,7 +31,7 @@ Reboot system in the dialog or manually reboot:
 ###Get Go Binary
 
 ####Installing on Raspberry Pi
-These are instructions for installing go1.4.2.
+These are instructions for installing go1.4.2 on a raspberry pi.
 
 ```
 cd
@@ -70,6 +70,45 @@ http://dave.cheney.net/unofficial-arm-tarballs
 http://golang.org/doc/install
 http://golang.org/doc/code.html
 
+####Installing on Ubuntu 16.04 LTS
+
+Visit https://golang.org/dl/ and find the link and checksum for the version you'd like to install, then install to your server as follows:
+
+```
+curl -O https://storage.googleapis.com/golang/go1.7.5.linux-amd64.tar.gz
+sha256sum go1.7.5.linux-amd64.tar.gz
+tar xvf go1.7.5.linux-amd64.tar.gz
+sudo chown -R root:root ./go
+sudo mv go /usr/local
+```
+
+Set paths:
+
+```
+sudo nano ~/.profile
+```
+
+Add lines:
+
+```  
+export GOPATH=$HOME/go
+export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
+```
+
+Save file and source it:
+
+```
+source ~/.profile
+```
+
+Create the "GOPATH" directory:
+
+```
+mkdir $HOME/go
+```
+
+**Sources:**
+https://www.digitalocean.com/community/tutorials/how-to-install-go-1-6-on-ubuntu-16-04
 
 ###Get Go Prerequisites
 
