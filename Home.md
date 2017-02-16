@@ -1,4 +1,4 @@
-# What is LDLN?
+# Welcome to LDLN!
 
 ## LDLN is an open platform for communication.
 
