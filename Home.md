@@ -30,7 +30,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;3\. LDLN hardware configuration must be well-documented, and should be as plug-and-play as possible.
 
-&nbsp;&nbsp;&nbsp;&nbsp;4\. LDLN must allow for transmission of rich data beyond simple text packets; i.e. communication is expressed via human means<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(photos, geodata, wikis, etc) and not limited only by technical design constraints (SMS, BLE, USSD).
+&nbsp;&nbsp;&nbsp;&nbsp;4\. LDLN must allow for transmission of rich data beyond simple text packets; i.e. communication is expressed via human means (photos, geodata, wikis, etc) and not limited only by technical design constraints (SMS, BLE, USSD).
 
 ### LDLN embodies Resilience and Integrity.
 
@@ -38,7 +38,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;6\. LDLN data must be secure in transit and at rest.
 
-&nbsp;&nbsp;&nbsp;&nbsp;7\. LDLN must default in production to only exposing data needed for the synchronization protocol, which should be kept to an<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;absolute minimum.
+&nbsp;&nbsp;&nbsp;&nbsp;7\. LDLN must default in production to only exposing data needed for the synchronization protocol, which should be kept to an absolute minimum.
 
 &nbsp;&nbsp;&nbsp;&nbsp;8\. LDLN’s core security elements must be open for peer/expert vetting.
 
@@ -46,7 +46,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;9\. LDLN code is under GNU GPL and available to all parties who could benefit from integrating its features.
 
-&nbsp;&nbsp;&nbsp;&nbsp;10\. LDLN does not distinguish communities of “competitors” from the broader “collaborators,” and where feasible must remain open<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to integration with existing hardware and software.
+&nbsp;&nbsp;&nbsp;&nbsp;10\. LDLN does not distinguish communities of “competitors” from the broader “collaborators,” and where feasible must remain open to integration with existing hardware and software.
 
 
 ## Where we’re at currently:
