@@ -15,10 +15,14 @@
 
 ## Walkthrough of Scenarios
 
+Use Cases for LDLN have included:
+
 - Emergency Preparedness & Response (e.g. MYN + CERT)
 - Environmental Monitoring (e.g. Landslides, water levels)
 - Clean Energy Distribution (e.g. PAYGO solar & cooking fuel industries in East Africa)
 - Digital ID / Rights (e.g. ledgers of relationships between individuals, property, locations, etc)
+
+Explore a graphical breakdown of some of these use cases [here](http://ldln.co/assets/pdf/LDLN%20Use%20Cases.pdf).
 
 ## Ten Laws of LDLN
 
