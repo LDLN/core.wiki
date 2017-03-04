@@ -41,7 +41,7 @@ There a few ways to connect your computer to the Pi.
 1. On your computer open up the terminal
 1. SSH into the Pi with username "pi" and password "raspberry"
 
-    ssh pi@192.168.2.2
+    ssh pi@192.168.2.1
 
 **Connect the Pi to a local Wi-Fi network:**
 
