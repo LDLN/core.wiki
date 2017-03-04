@@ -31,7 +31,7 @@ There a few ways to connect your computer to the Pi.
 
 ###Connect to Pi through Ethernet
 
-1. Once card is flashed and mounted on the machine open "cmdline.txt"
+1. Once card is flashed and mounted on the machine open the "cmdline.txt" file on the card
 1. Add "ip=192.168.2.1" to the end of the list of commands
 1. Save the file clicking "yes" to any weird warnings that pop up
 1. Assemble the Pi with the newly flashed card and Wi-Fi dongle
