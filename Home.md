@@ -1,6 +1,6 @@
 # Welcome to LDLN!
 
-## LDLN is an open platform for communication.
+## LDLN is an open source platform for communication.
 
 - Comes with pre-built stock applications for mobile and web access to the communications tools, but is open source and designed to be extensible by the broader community.
 - Key value is that it does not depend on traditional Internet, power, cellular, or mesh network infrastructures. LDLN is an independent, self-sufficient layer but can sit on top of these networks when they’re available. Deployed integrations include:
