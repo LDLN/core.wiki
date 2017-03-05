@@ -22,7 +22,7 @@ _TODO_
 1. Download a fresh Rasbian image: https://downloads.raspberrypi.org/raspbian_lite_latest (note this wiki was previously written using http://downloads.raspberrypi.org/raspbian_latest but since then the lite version has been released)
 1. Download ApplePi-Baker: http://www.tweaking4all.com/downloads/raspberrypi/ApplePi-Baker.zip
 -- This will allow you to flash the image easily, there's a few different ways, this is the easiest
-1. Flash the image to the card using the "IMG Recipe" section of the ApplePi-Baker UI, do NOT use the "NOOBS Recipe" section
+1. Flash the image to the card using the `IMG Recipe` section of the ApplePi-Baker UI, do NOT use the `NOOBS Recipe` section
 
 
 ##3. Connecting to the Pi to Configure
@@ -31,16 +31,16 @@ There a few ways to connect your computer to the Pi.
 
 ###3.0 Connect to Pi through Ethernet
 
-1. Once card is flashed and mounted on the machine open the "cmdline.txt" file on the card
-1. Add "ip=192.168.2.1" to the end of the list of commands (pay attention to newlines, as these commands are sensitive to where line breaks occur!)
-1. Save the file clicking "yes" to any weird warnings that pop up
-1. Since ssh is disabled by default, you must also create a file called "ssh" in the same directory on the card. The contents of this file does not matter, but it must exist in order for ssh to be toggled on. The system will remove this file on first boot. (see [here](https://www.raspberrypi.org/blog/a-security-update-for-raspbian-pixel/) for details)
+1. Once card is flashed and mounted on the machine open the `cmdline.txt` file on the card
+1. Add `ip=192.168.2.1` to the end of the list of commands (pay attention to newlines, as these commands are sensitive to where line breaks occur!)
+1. Save the file clicking `yes` to any weird warnings that pop up
+1. Since ssh is disabled by default, you must also create a file called `ssh` in the same directory on the card. The contents of this file does not matter, but it must exist in order for ssh to be toggled on. The system will remove this file on first boot. (see [here](https://www.raspberrypi.org/blog/a-security-update-for-raspbian-pixel/) for details)
 1. Assemble the Pi with the newly flashed card and Wi-Fi dongle
 1. Connect the Ethernet cable to your computer and the Pi
 1. Set your computer's Ethernet device to a static IP of 192.168.2.2
 1. Plug in and boot up the Pi
 1. On your computer open up the terminal
-1. SSH into the Pi with username "pi" and password "raspberry"
+1. SSH into the Pi with username `pi` and password `raspberry`
 
     ssh pi@192.168.2.1
 
@@ -61,8 +61,8 @@ _You only need to do this if you Pi is not already connected to the internet via
     	
     	allow-hotplug wlan0
     	iface wlan0 inet dhcp
-    	wpa-ssid "**SSID**"
-    	wpa-psk "**PASSWORD**"
+    	wpa-ssid "YOUR_SSID"
+    	wpa-psk "YOUR_PASSWORD"
 
 
 1. sudo ifdown wlan0
@@ -109,38 +109,38 @@ Simpler setup and easier testing because you don't need to direct connect throug
 
 With all of the attention being paid to IoT (and how the "S" in that acronym stands for "security" hehe), it is in our best interest to change the default password. After ssh'ing into the pi:
  - sudo raspi-config
- - navigate to "Change User Password"
+ - navigate to `Change User Password`
  - enter and confirm a new password
- - Choose "Finish" from the main menu, and reboot if you are done with all config
+ - Choose `Finish` from the main menu, and reboot if you are done with all config
 
 ###4.1 Hostname
 
 If you have many devices connected to a network, it can be useful (but still optional) to change the hostname to something meaningful. After ssh'ing into the pi:
  - sudo raspi-config
- - navigate to "Hostname"
- - enter a hostname (e.g. "LDLN_Base_Station_1")
- - Choose "Finish" from the main menu, and reboot if you are done with all config
+ - navigate to `Hostname`
+ - enter a hostname (e.g. LDLN_Base_Station_1)
+ - Choose `Finish` from the main menu, and reboot if you are done with all config
 
 ###4.2 Boot Options
 
 The default boot options are not exactly optimized for LDLN. To update these, ssh into the pi, then:
  - sudo raspi-config
- - navigate to "Boot Options"
-   - navigate to "Desktop/CLI"
-     - choose "Console Autologin"
- - navigate to "Boot Options"
-   - navigate to "Wait for Network at Boot"
-     - choose "No"
- - Choose "Finish" from the main menu, and reboot if you are done with all config
+ - navigate to `Boot Options`
+   - navigate to `Desktop/CLI`
+     - choose `Console Autologin`
+ - navigate to `Boot Options`
+   - navigate to `Wait for Network at Boot`
+     - choose `No`
+ - Choose `Finish` from the main menu, and reboot if you are done with all config
 
 
 ###4.3 Expand Filesystem
 
 **Fulfill all unused portion of the disk:**
  - sudo raspi-config
- - Navigate to "Advanced Options"
-   - Navigate to "Expand Filesystem" 
- - Choose "Finish" from the main menu, and reboot if you are done with all config
+ - Navigate to `Advanced Options`
+   - Navigate to `Expand Filesystem` 
+ - Choose `Finish` from the main menu, and reboot if you are done with all config
 
 **OR Set a custom partition size:**
 https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition
@@ -213,7 +213,7 @@ subnet 192.168.0.0 netmask 255.255.255.0 {
           INTERFACES="wlan0"
 
 1. sudo nano /etc/sysctl.conf
-1. uncomment line starting with "#net.ipv4.ip_forward=1"
+1. uncomment line starting with `#net.ipv4.ip_forward=1`
 
 ##8. Configure Network Interface
 
@@ -237,8 +237,8 @@ netmask 255.255.255.0
 
 ##9. Configure Settings For Access Point Network
 1. sudo nano /etc/hostapd/hostapd.conf
-1. edit line starting with "ssid=" to "ssid=LDLN"
-1. edit line starting with "wpa_passphrase=" to "wpa_passphrase=landline"
+1. edit line starting with `ssid=` to `ssid=LDLN`
+1. edit line starting with `wpa_passphrase=` to `wpa_passphrase=landline`
 
 ##10. iptables Forwarding and Logging
 
@@ -260,7 +260,7 @@ You can check the iptables by running:
 1. sudo service isc-dhcp-server start
 1. sudo service hostapd start
 
-**The Wi-Fi network "LDLN" should now be visible if you look for it**
+**The Wi-Fi network `LDLN` should now be visible if you look for it**
 
 ##12. Install LDLN Software Stack
 
