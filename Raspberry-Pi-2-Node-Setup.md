@@ -242,19 +242,33 @@ netmask 255.255.255.0
 
 ##10. iptables Forwarding and Logging
 
-1. sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
-1. sudo ifup wlan0
-1. sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
-1. sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
-1. sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
-1. sudo su
-1. iptables-save > /etc/iptables-up.rules
+###10.0 Activate forwarding now
+```
+sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
+sudo ifup wlan0
+```
 
+###10.1 Turn the Pi into a router
 
-You can check the iptables by running:
- - iptables-save
+```
+sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
+```
 
+###10.2 Save the routing tables to disk
+```
+sudo su
+iptables-save > /etc/iptables-up.rules
+exit
+```
 
+###10.3 Check the iptables
+```
+sudo su
+iptables-save
+exit
+```
 
 ##11. Start Services
 1. sudo service isc-dhcp-server start
