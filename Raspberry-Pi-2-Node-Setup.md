@@ -101,12 +101,44 @@ Simpler setup and easier testing because you don't need to direct connect throug
 - Public or workplace networks may firewall each individual device and you won't be able to SSH between the devices
 - If you don't have access to the DHCP logs you can't tell which IP the Pi has been assigned (unless you can plug in a monitor and log in directly)
 
+## Set Pi configuration Options
 
-##Expand Filesystem
+###Change User Password
+
+With all of the attention being paid to IoT (and how the "S" in that acronym stands for "security" hehe), it is in our best interest to change the default password. After ssh'ing into the pi:
+ - sudo raspi-config
+ - navigate to "Change User Password"
+ - enter and confirm a new password
+ - Choose "Finish" from the main menu, and reboot if you are done with all config
+
+###Hostname
+
+If you have many devices connected to a network, it can be useful (but still optional) to change the hostname to something meaningful. After ssh'ing into the pi:
+ - sudo raspi-config
+ - navigate to "Hostname"
+ - enter a hostname (e.g. "LDLN_Base_Station_1")
+ - Choose "Finish" from the main menu, and reboot if you are done with all config
+
+###Boot Options
+
+The default boot options are not exactly optimized for LDLN. To update these, ssh into the pi, then:
+ - sudo raspi-config
+ - navigate to "Boot Options"
+   - navigate to "Desktop/CLI"
+     - choose "Console Autologin"
+ - navigate to "Boot Options"
+   - navigate to "Wait for Network at Boot"
+     - choose "No"
+ - Choose "Finish" from the main menu, and reboot if you are done with all config
+
+
+###Expand Filesystem
 
 **Fulfill all unused portion of the disk:**
  - sudo raspi-config
- - And do the first option and reboot.
+ - Navigate to "Advanced Options"
+   - Navigate to "Expand Filesystem" 
+ - Choose "Finish" from the main menu, and reboot if you are done with all config
 
 **OR Set a custom partition size:**
 https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition
