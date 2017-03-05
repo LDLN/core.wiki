@@ -19,7 +19,7 @@ _TODO_
 
 ##2. Initial Flash
 
-1. Download a fresh Rasbian image: http://downloads.raspberrypi.org/raspbian_latest
+1. Download a fresh Rasbian image: https://downloads.raspberrypi.org/raspbian_lite_latest (note this wiki was previously written using http://downloads.raspberrypi.org/raspbian_latest but since then the lite version has been released)
 1. Download ApplePi-Baker: http://www.tweaking4all.com/downloads/raspberrypi/ApplePi-Baker.zip
 -- This will allow you to flash the image easily, there's a few different ways, this is the easiest
 1. Flash the image to the card using the "IMG Recipe" section of the ApplePi-Baker UI, do NOT use the "NOOBS Recipe" section
