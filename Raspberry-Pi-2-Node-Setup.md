@@ -34,6 +34,7 @@ There a few ways to connect your computer to the Pi.
 1. Once card is flashed and mounted on the machine open the "cmdline.txt" file on the card
 1. Add "ip=192.168.2.1" to the end of the list of commands (pay attention to newlines, as these commands are sensitive to where line breaks occur!)
 1. Save the file clicking "yes" to any weird warnings that pop up
+1. Since ssh is disabled by default, you must also create a file called "ssh" in the same directory on the card. The contents of this file does not matter, but it must exist in order for ssh to be toggled on. The system will remove this file on first boot. (see [here](https://www.raspberrypi.org/blog/a-security-update-for-raspbian-pixel/) for details)
 1. Assemble the Pi with the newly flashed card and Wi-Fi dongle
 1. Connect the Ethernet cable to your computer and the Pi
 1. Set your computer's Ethernet device to a static IP of 192.168.2.2
