@@ -1,10 +1,10 @@
-##Intro
+##0. Intro
 
 This document provides step-by-step instructions on configuring a Raspberry Pi 2 into a Wi-Fi access point running a LDLN node. All setup is done remotely, no monitor, keyboard or mouse is required.
 
 **This list assumes you're using a Mac, something like OS X 10.8+. Using Windows or Linux shouldn't be a big difference.**
 
-##Requirements
+##1. Requirements
 
 - OS X Computer with Ethernet port
 - Micro SD card reader
@@ -13,11 +13,11 @@ This document provides step-by-step instructions on configuring a Raspberry Pi 2
 - Ethernet cable
 - Micro-USB power cable
 
-###Recommended Micro SD Cards
+###1.0 Recommended Micro SD Cards
 
 _TODO_
 
-##Initial Flash
+##2. Initial Flash
 
 1. Download a fresh Rasbian image: http://downloads.raspberrypi.org/raspbian_latest
 1. Download ApplePi-Baker: http://www.tweaking4all.com/downloads/raspberrypi/ApplePi-Baker.zip
@@ -25,11 +25,11 @@ _TODO_
 1. Flash the image to the card using the "IMG Recipe" section of the ApplePi-Baker UI, do NOT use the "NOOBS Recipe" section
 
 
-##Connecting to the Pi to Configure
+##3. Connecting to the Pi to Configure
 
 There a few ways to connect your computer to the Pi.
 
-###Connect to Pi through Ethernet
+###3.0 Connect to Pi through Ethernet
 
 1. Once card is flashed and mounted on the machine open the "cmdline.txt" file on the card
 1. Add "ip=192.168.2.1" to the end of the list of commands (pay attention to newlines, as these commands are sensitive to where line breaks occur!)
@@ -71,7 +71,7 @@ _You only need to do this if you Pi is not already connected to the internet via
 1. confirm you can see the wider Internet
 --- ping www.google.com
 
-###Shared connection through laptop tethering
+###3.1 Shared connection through laptop tethering
 
 **Reason**
 This is useful if you're tethering your laptop through a bluetooth or wired internet connection.
@@ -85,7 +85,7 @@ This is useful if you're tethering your laptop through a bluetooth or wired inte
 1. Follow the steps laied out.
 
 
-###Direct Ethernet Connection To Router
+###3.2 Direct Ethernet Connection To Router
 
 If you can plug your Pi directly into a router with internet access, use this method
 
@@ -103,9 +103,9 @@ Simpler setup and easier testing because you don't need to direct connect throug
 - Public or workplace networks may firewall each individual device and you won't be able to SSH between the devices
 - If you don't have access to the DHCP logs you can't tell which IP the Pi has been assigned (unless you can plug in a monitor and log in directly)
 
-## Set Pi configuration Options
+##4. Set Pi configuration Options
 
-###Change User Password
+###4.0 Change User Password
 
 With all of the attention being paid to IoT (and how the "S" in that acronym stands for "security" hehe), it is in our best interest to change the default password. After ssh'ing into the pi:
  - sudo raspi-config
@@ -113,7 +113,7 @@ With all of the attention being paid to IoT (and how the "S" in that acronym sta
  - enter and confirm a new password
  - Choose "Finish" from the main menu, and reboot if you are done with all config
 
-###Hostname
+###4.1 Hostname
 
 If you have many devices connected to a network, it can be useful (but still optional) to change the hostname to something meaningful. After ssh'ing into the pi:
  - sudo raspi-config
@@ -121,7 +121,7 @@ If you have many devices connected to a network, it can be useful (but still opt
  - enter a hostname (e.g. "LDLN_Base_Station_1")
  - Choose "Finish" from the main menu, and reboot if you are done with all config
 
-###Boot Options
+###4.2 Boot Options
 
 The default boot options are not exactly optimized for LDLN. To update these, ssh into the pi, then:
  - sudo raspi-config
@@ -134,7 +134,7 @@ The default boot options are not exactly optimized for LDLN. To update these, ss
  - Choose "Finish" from the main menu, and reboot if you are done with all config
 
 
-###Expand Filesystem
+###4.3 Expand Filesystem
 
 **Fulfill all unused portion of the disk:**
  - sudo raspi-config
@@ -147,7 +147,7 @@ https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-par
 
 You might want to consider setting a custom size if you are creating a base image.
 
-##Install Packages
+##5. Install Packages
 
 1. sudo apt-get update
 1. sudo apt-get install isc-dhcp-server libnss-mdns libssl-dev openssl
@@ -181,7 +181,7 @@ To ensure it runs on boot:
 sudo update-rc.d hostapd defaults
 ```
 
-##Configure the Access Point
+##6. Configure the Access Point
 
 1. Edit the DHCPD config file
 1. sudo nano /etc/dhcp/dhcpd.conf
@@ -205,7 +205,7 @@ subnet 192.168.0.0 netmask 255.255.255.0 {
 }
 ```
 
-##Setup IPv4 Forwarding
+##7. Setup IPv4 Forwarding
 
 1. sudo nano /etc/default/isc-dhcp-server
 1. add line to the end of the file
@@ -215,7 +215,7 @@ subnet 192.168.0.0 netmask 255.255.255.0 {
 1. sudo nano /etc/sysctl.conf
 1. uncomment line starting with "#net.ipv4.ip_forward=1"
 
-##Configure Network Interface
+##8. Configure Network Interface
 
 1. sudo ifdown wlan0
 1. sudo nano /etc/network/interfaces
@@ -235,12 +235,12 @@ address 192.168.0.1
 netmask 255.255.255.0
 ```
 
-##Configure Settings For Access Point Network
+##9. Configure Settings For Access Point Network
 1. sudo nano /etc/hostapd/hostapd.conf
 1. edit line starting with "ssid=" to "ssid=LDLN"
 1. edit line starting with "wpa_passphrase=" to "wpa_passphrase=landline"
 
-##iptables Forwarding and Logging
+##10. iptables Forwarding and Logging
 
 1. sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
 1. sudo ifup wlan0
@@ -256,18 +256,18 @@ You can check the iptables by running:
 
 
 
-##Start Services
+##11. Start Services
 1. sudo service isc-dhcp-server start
 1. sudo service hostapd start
 
 **The Wi-Fi network "LDLN" should now be visible if you look for it**
 
-##Install LDLN Software Stack
+##12. Install LDLN Software Stack
 
 See: https://github.com/LDLN/core/wiki/LDLN-Stack-Installation
 
 
-##Create Start Up Script
+##13. Create Start Up Script
 
     sudo nano /etc/init.d/access-point.sh
 
@@ -309,7 +309,9 @@ service isc-dhcp-server start
         sudo /etc/init.d/access-point.sh
 
 
-##Change Hostname
+##14. Change Hostname
+
+If you didn't already update the hostname in raspi-config in the earlier steps, you can do it here.
 
 Replace `raspberrypi` with `landline` in these files:
 ```
@@ -323,7 +325,7 @@ sudo /etc/init.d/hostname.sh
 sudo reboot
 ```
 
-##Final Cleanup
+##15. Final Cleanup
 1. Reboot
 -- sudo shutdown -r now
 
