@@ -149,7 +149,7 @@ You might want to consider setting a custom size if you are creating a base imag
 
 ##5. Install Packages
 
-1. sudo apt-get update
+1. sudo apt-get update (note if you're having issues with the mirror servers, see [this post](http://raspberrypi.stackexchange.com/a/44564) on how to update your apt-get servers to something more reliable)
 1. sudo apt-get install isc-dhcp-server libnss-mdns libssl-dev openssl
 1. install hostapd
 1. Download hostapd: wget https://github.com/jenssegers/RTL8188-hostapd/archive/v1.1.tar.gz
