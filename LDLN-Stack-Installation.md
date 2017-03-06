@@ -35,6 +35,8 @@ Reboot system in the dialog or manually reboot:
 ####Installing on Raspberry Pi
 These are instructions for installing go1.4.2 on a raspberry pi.
 
+*Note: depending on your pi's internet connection, it may be faster to download to your laptop and sftp onto the pi for the next step.*
+
 ```
 cd
 wget http://dave.cheney.net/paste/go1.4.2.linux-arm~multiarch-armv6-1.tar.gz
