@@ -4,6 +4,8 @@ These are instructions for installing the LDLN software stack to a single machin
 
 If you are setting up LDLN for development purposes, we suggest using Vagrant: https://github.com/LDLN/vagrant-dev
 
+Alternatively, if you started setup with the manual [Raspberry Pi 2 Node Setup](https://github.com/LDLN/core/wiki/Raspberry-Pi-2-Node-Setup) and don't have an ethernet internet connection on the Base Station, you'll want to refer to [how to connect the Base Station to a local wifi network](https://github.com/LDLN/core/wiki/Raspberry-Pi-2-Node-Setup#301-connect-the-pi-to-a-local-wi-fi-network), so you can install the following items from the Internet.
+
 ##Install Golang
 
 Here's a nice resource for which version of golang to install based on your pi: http://dave.cheney.net/unofficial-arm-tarballs
