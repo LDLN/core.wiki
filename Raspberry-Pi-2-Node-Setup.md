@@ -9,7 +9,7 @@ This document provides step-by-step instructions on configuring a Raspberry Pi 2
 - OS X Computer with Ethernet port
 - Micro SD card reader
 - Raspberry Pi 2
-- Wi-FI USB dongle (tested with https://www.adafruit.com/products/814)
+- Wi-FI USB dongle (tested with [﻿RTL8192](https://www.adafruit.com/products/814) and [RT5370](https://hakshop.com/products/ralink-usb-wifi-rt5370), which require different hostapd builds!)
 - Ethernet cable
 - Micro-USB power cable
 
@@ -149,20 +149,43 @@ You might want to consider setting a custom size if you are creating a base imag
 
 ##5. Install Packages
 
+###5.0 Update apt and install dependencies
+
 1. sudo apt-get update (note if you're having issues with the mirror servers, see [this post](http://raspberrypi.stackexchange.com/a/44564) on how to update your apt-get servers to something more reliable; namely, change the url in `/etc/apt/sources.list` to [one of these](http://www.raspbian.org/RaspbianMirrors) and add Google's DNS servers to `/etc/resolv.conf`)
 1. sudo apt-get install isc-dhcp-server libnss-mdns libssl-dev openssl
-1. install hostapd
+
+###5.1 install hostapd from source
+
+####5.1.0 Download the right source of hostapd depending on your WiFi dongle
+
+Follow only *one of the two following blocks of instructions (a or b)* depending on your dongle.
+
+#####5.1.0.a For the RTL8192 Wifi Dongle
 1. Download hostapd: wget https://github.com/jenssegers/RTL8188-hostapd/archive/v1.1.tar.gz
    1. See all releases: https://github.com/jenssegers/RTL8188-hostapd/releases
 1. tar -zxvf v1.1.tar.gz
 1. cd RTL8188-hostapd-1.1/hostapd
+
+#####5.1.0.b For the RT5370 Wifi Dongle
+1. Look for the latest build of hostapd at http://w1.fi/hostapd/ (which is 2.6 at the time of writing)
+1. wget http://w1.fi/releases/hostapd-x.y.z.tar.gz
+1. tar -xzvf hostapd-x.y.z.tar.gz
+1. cd hostapd-x.y.z/hostapd
+1. cp defconfig .config
+1. vi .config
+1. uncomment `#CONFIG_DRIVER_NL80211=y`
+1. uncomment `#CONFIG_LIBNL32=y`
+
+####5.2 Build the source, install, check configs
 1. sudo make
 1. sudo make install
 1. `sudo nano /etc/init.d/hostapd` to make sure `DAEMON_SBIN` is pointing to the correct binary (e.g. your make installed installation may have gone to `/usr/local/bin/hostapd` rather than the default of `/usr/sbin`, which will affect the daemon starting on boot!)
 
-This is a useful tip for debugging: http://unix.stackexchange.com/a/123515
+Useful tip for debugging hostapd config: http://unix.stackexchange.com/a/123515
+Useful walkthroughs for working with additional dongles that don't fit the instructions above: https://wireless.wiki.kernel.org/en/users/Documentation/hostapd and http://askubuntu.com/questions/617973/fatal-error-netlink-genl-genl-h-no-such-file-or-directory/617991
 
-Need to create `/etc/default/hostapd` to enable hostapd on boot
+
+####5.3 Create `/etc/default/hostapd` to enable hostapd on boot
 
 ```
 sudo nano /etc/default/hostapd
@@ -176,10 +199,11 @@ DAEMON_CONF="/etc/hostapd/hostapd.conf"
 DAEMON_OPTS="-dd"
 ```
 
-To ensure it runs on boot:
+###5.4 Ensure it runs on boot:
 
 ```
 sudo update-rc.d hostapd defaults
+sudo update-rc.d hostapd enable
 ```
 
 ##6. Configure the Access Point
@@ -240,6 +264,8 @@ netmask 255.255.255.0
 1. sudo nano /etc/hostapd/hostapd.conf
 1. edit line starting with `ssid=` to `ssid=LDLN`
 1. edit line starting with `wpa_passphrase=` to `wpa_passphrase=landline`
+
+Useful tip for debugging hostapd config: http://unix.stackexchange.com/a/123515
 
 ##10. iptables Forwarding and Logging
 
