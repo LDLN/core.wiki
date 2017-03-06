@@ -158,6 +158,7 @@ You might want to consider setting a custom size if you are creating a base imag
 1. cd RTL8188-hostapd-1.1/hostapd
 1. sudo make
 1. sudo make install
+1. `sudo nano /etc/init.d/hostapd` to make sure `DAEMON_SBIN` is pointing to the correct binary (e.g. your make installed installation may have gone to `/usr/local/bin/hostapd` rather than the default of `/usr/sbin`, which will affect the daemon starting on boot!)
 
 This is a useful tip for debugging: http://unix.stackexchange.com/a/123515
 
