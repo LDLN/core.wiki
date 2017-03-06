@@ -46,7 +46,7 @@ There a few ways to connect your computer to the Pi.
 
 Note: If you are having issues here, double-check your physical setup. It is surprisingly common to have a loose USB cable or ethernet adapter, and to become increasingly frustrated while myopically not understanding why software config isn't solving your hardware problem. ;)
 
-**Connect the Pi to a local Wi-Fi network:**
+####3.0.1 Connect the Pi to a local Wi-Fi network
 
 _You only need to do this if you Pi is not already connected to the internet via ethernet_
     	
