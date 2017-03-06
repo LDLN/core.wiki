@@ -117,7 +117,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-go-1-6-on-ubuntu
 ###Get Go Prerequisites
 
 ```
-sudo apt-get install gcc libc6-dev git mercurial bzr -y 
+sudo apt-get install gcc libc6-dev git mercurial bzr -y --force-yes --fix-missing
 ```
 
 
