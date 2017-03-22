@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 These are instructions for installing the LDLN software stack to a single machine.
 
@@ -6,11 +6,11 @@ If you are setting up LDLN for development purposes, we suggest using Vagrant: h
 
 Alternatively, if you started setup with the manual [Raspberry Pi 2 Node Setup](https://github.com/LDLN/core/wiki/Raspberry-Pi-2-Node-Setup) and don't have an ethernet internet connection on the Base Station, you'll want to refer to [how to connect the Base Station to a local wifi network](https://github.com/LDLN/core/wiki/Raspberry-Pi-2-Node-Setup#301-connect-the-pi-to-a-local-wi-fi-network), so you can install the following items from the Internet.
 
-##Install Golang
+## Install Golang
 
 Here's a nice resource for which version of golang to install based on your pi: http://dave.cheney.net/unofficial-arm-tarballs
 
-###Configure Memory Split on a Raspberry Pi
+### Configure Memory Split on a Raspberry Pi
 
 Why?
 
@@ -30,9 +30,9 @@ Reboot system in the dialog or manually reboot:
   
 
   
-###Get Go Binary
+### Get Go Binary
 
-####Installing on Raspberry Pi
+#### Installing on Raspberry Pi
 These are instructions for installing go1.4.2 on a raspberry pi.
 
 *Note: depending on your pi's internet connection, it may be faster to download to your laptop and sftp onto the pi for the next step.*
@@ -74,7 +74,7 @@ http://dave.cheney.net/unofficial-arm-tarballs
 http://golang.org/doc/install
 http://golang.org/doc/code.html
 
-####Installing on Ubuntu 16.04 LTS
+#### Installing on Ubuntu 16.04 LTS
 
 Visit https://golang.org/dl/ and find the link and checksum for the version you'd like to install, then install to your server as follows:
 
@@ -114,14 +114,14 @@ mkdir $HOME/go
 **Sources:**
 https://www.digitalocean.com/community/tutorials/how-to-install-go-1-6-on-ubuntu-16-04
 
-###Get Go Prerequisites
+### Get Go Prerequisites
 
 ```
 sudo apt-get install gcc libc6-dev git mercurial bzr -y --force-yes --fix-missing
 ```
 
 
-###Go Get Libraries
+### Go Get Libraries
 
 Required Libraries: 
 
@@ -148,7 +148,7 @@ go get github.com/ldln/serial-server
 
 If you get a message saying "no buildable Go source files" when getting ldln/core or ldln/web-app, you can ignore that message. ldln/core does not need to be built, and ldln/web-app has a special build process.
 
-###Build LDLN Web App Application
+### Build LDLN Web App Application
 
 ```
 cd /home/pi/go/src
@@ -156,7 +156,7 @@ revel build github.com/ldln/web-app /home/pi/go/bin/web-app
 ```
 
 
-###Run LDLN Go Applications
+### Run LDLN Go Applications
 
 This is only for the manual running of applications and testing that your install works.  You will create a startup script later on anyways.
 
@@ -180,17 +180,17 @@ sudo $GOPATH/bin/serial-server
 
 
 
-##Install MongoDB
+## Install MongoDB
 
 If you are running Raspian Jessie, you can “apt-get install mongodb”.  This will result in an install of MongoDB v2.4.  Good enough for most uses and you get a working mongo shell 😉
 
 MongoDb will need to be installed on the same host as the LDLN stack.  There are many ways to do it. See: http://docs.mongodb.org/manual/installation/.  Journaling must be enabled for MongoDB to recover after a hard shutdown (which is usually the case for Raspberry Pis).
 
-###Installing on Raspberry Pi 2: 
+### Installing on Raspberry Pi 2: 
 http://andyfelong.com/2015/02/mongodb-on-the-raspberry-pi-2/
 (executables link at the bottom)
 
-###Installing on Raspberry Pi 1:
+### Installing on Raspberry Pi 1:
  - Download binary:
 ```
 wget http://www.widriksson.com/wp-content/uploads/2014/02/mongodb-rpi_20140207.zip
@@ -259,11 +259,11 @@ http://www.widriksson.com/install-mongodb-raspberrypi/
 
 
 
-##Install Map Tile Server
+## Install Map Tile Server
 
 You can either install Tilestream or Tilestache.  Tilestream has problems building on a Raspberry Pi.
 
-###Install Tilestache
+### Install Tilestache
 
 ```
 # get pip (if you don't already have it)
@@ -315,12 +315,12 @@ To start up, you enter something like this below.  You will create this entry in
 
 **Source:** http://tilestache.org/
 
-###Install Tilestream
+### Install Tilestream
 
-####Install Node
+#### Install Node
 
 
-#####Installing on Raspberry Pi
+##### Installing on Raspberry Pi
 
 ```
 wget http://node-arm.herokuapp.com/node_latest_armhf.deb
@@ -347,7 +347,7 @@ npm config set strict-ssl false
 Each of these adds a line to `~/.npmrc` which is read each time npm starts.
 
 
-#####Installing on Ubuntu or Debian
+##### Installing on Ubuntu or Debian
 
 You can get the latest version of node this way:
 
@@ -363,7 +363,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-an-ub
 https://github.com/mapbox/node-sqlite3/issues/256
 
 
-####Install sqlite3
+#### Install sqlite3
 
 ```
 npm install sqlite3
@@ -371,7 +371,7 @@ npm install sqlite3
 
 This might take a long time.
 
-####Install Tilestream
+#### Install Tilestream
 
 
 Source: 
@@ -395,7 +395,7 @@ You can set the host to listen on like this:
 ```
 
 
-###Install Map Tiles
+### Install Map Tiles
 
 You will have to create MBTiles.  You can learn how to do it here: https://www.mapbox.com/blog/create-a-custom-map-of-your-city-in-30-minutes-with-tilemill-and-openstreetmap/
 
@@ -406,7 +406,7 @@ mkdir /home/pi/mbtiles
 ```
 
 
-##Install Avahi
+## Install Avahi
 
   sudo apt-get update
   sudo apt-get install libnss-mdns
@@ -433,7 +433,7 @@ Restart avahi daemon:
   sudo /etc/init.d/avahi-daemon restart
 
 
-##Create Start Up Script
+## Create Start Up Script
 
     sudo nano /etc/init.d/ldln.sh
 
@@ -476,7 +476,7 @@ service avahi-daemon start
 
         sudo /etc/init.d/ldln.sh
 
-#Updating LDLN Stack
+# Updating LDLN Stack
 
 Get latest:
 
