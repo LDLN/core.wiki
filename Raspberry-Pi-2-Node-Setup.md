@@ -1,10 +1,10 @@
-##0. Intro
+## 0. Intro
 
 This document provides step-by-step instructions on configuring a Raspberry Pi 2 into a Wi-Fi access point running a LDLN node. All setup is done remotely, no monitor, keyboard or mouse is required.
 
 **This list assumes you're using a Mac, something like OS X 10.8+. Using Windows or Linux shouldn't be a big difference.**
 
-##1. Requirements
+## 1. Requirements
 
 - OS X Computer with Ethernet port
 - Micro SD card reader
@@ -13,11 +13,11 @@ This document provides step-by-step instructions on configuring a Raspberry Pi 2
 - Ethernet cable
 - Micro-USB power cable
 
-###1.0 Recommended Micro SD Cards
+### 1.0 Recommended Micro SD Cards
 
 _TODO_
 
-##2. Initial Flash
+## 2. Initial Flash
 
 1. Download a fresh Rasbian image: https://downloads.raspberrypi.org/raspbian_lite_latest (note this wiki was previously written using http://downloads.raspberrypi.org/raspbian_latest but since then the lite version has been released)
 1. Download ApplePi-Baker: http://www.tweaking4all.com/downloads/raspberrypi/ApplePi-Baker.zip
@@ -25,11 +25,11 @@ _TODO_
 1. Flash the image to the card using the `IMG Recipe` section of the ApplePi-Baker UI, do NOT use the `NOOBS Recipe` section
 
 
-##3. Connecting to the Pi to Configure
+## 3. Connecting to the Pi to Configure
 
 There a few ways to connect your computer to the Pi.
 
-###3.0 Connect to Pi through Ethernet
+### 3.0 Connect to Pi through Ethernet
 
 1. Once card is flashed and mounted on the machine open the `cmdline.txt` file on the card
 1. Add `ip=192.168.2.1` to the end of the list of commands (pay attention to newlines, as these commands are sensitive to where line breaks occur!)
@@ -46,7 +46,7 @@ There a few ways to connect your computer to the Pi.
 
 Note: If you are having issues here, double-check your physical setup. It is surprisingly common to have a loose USB cable or ethernet adapter, and to become increasingly frustrated while myopically not understanding why software config isn't solving your hardware problem. ;)
 
-####3.0.1 Connect the Pi to a local Wi-Fi network
+#### 3.0.1 Connect the Pi to a local Wi-Fi network
 
 _You only need to do this if you Pi is not already connected to the internet via ethernet_
     	
@@ -71,7 +71,7 @@ _You only need to do this if you Pi is not already connected to the internet via
 1. confirm you can see the wider Internet
 --- ping www.google.com
 
-###3.1 Shared connection through laptop tethering
+### 3.1 Shared connection through laptop tethering
 
 **Reason**
 This is useful if you're tethering your laptop through a bluetooth or wired internet connection.
@@ -85,7 +85,7 @@ This is useful if you're tethering your laptop through a bluetooth or wired inte
 1. Follow the steps laied out.
 
 
-###3.2 Direct Ethernet Connection To Router
+### 3.2 Direct Ethernet Connection To Router
 
 If you can plug your Pi directly into a router with internet access, use this method
 
@@ -103,9 +103,9 @@ Simpler setup and easier testing because you don't need to direct connect throug
 - Public or workplace networks may firewall each individual device and you won't be able to SSH between the devices
 - If you don't have access to the DHCP logs you can't tell which IP the Pi has been assigned (unless you can plug in a monitor and log in directly)
 
-##4. Set Pi configuration Options
+## 4. Set Pi configuration Options
 
-###4.0 Change User Password
+### 4.0 Change User Password
 
 With all of the attention being paid to IoT (and how the "S" in that acronym stands for "security" hehe), it is in our best interest to change the default password. After ssh'ing into the pi:
  - sudo raspi-config
@@ -113,7 +113,7 @@ With all of the attention being paid to IoT (and how the "S" in that acronym sta
  - enter and confirm a new password
  - Choose `Finish` from the main menu, and reboot if you are done with all config
 
-###4.1 Hostname
+### 4.1 Hostname
 
 If you have many devices connected to a network, it can be useful (but still optional) to change the hostname to something meaningful. After ssh'ing into the pi:
  - sudo raspi-config
@@ -121,7 +121,7 @@ If you have many devices connected to a network, it can be useful (but still opt
  - enter a hostname (e.g. LDLN_Base_Station_1)
  - Choose `Finish` from the main menu, and reboot if you are done with all config
 
-###4.2 Boot Options
+### 4.2 Boot Options
 
 The default boot options are not exactly optimized for LDLN. To update these, ssh into the pi, then:
  - sudo raspi-config
@@ -134,7 +134,7 @@ The default boot options are not exactly optimized for LDLN. To update these, ss
  - Choose `Finish` from the main menu, and reboot if you are done with all config
 
 
-###4.3 Expand Filesystem
+### 4.3 Expand Filesystem
 
 **Fulfill all unused portion of the disk:**
  - sudo raspi-config
@@ -147,26 +147,26 @@ https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-par
 
 You might want to consider setting a custom size if you are creating a base image.
 
-##5. Install Packages
+## 5. Install Packages
 
-###5.0 Update apt and install dependencies
+### 5.0 Update apt and install dependencies
 
 1. sudo apt-get update (note if you're having issues with the mirror servers, see [this post](http://raspberrypi.stackexchange.com/a/44564) on how to update your apt-get servers to something more reliable; namely, change the url in `/etc/apt/sources.list` to [one of these](http://www.raspbian.org/RaspbianMirrors) and add Google's DNS servers to `/etc/resolv.conf`)
 1. sudo apt-get install isc-dhcp-server libnss-mdns libssl-dev openssl
 
-###5.1 install hostapd from source
+### 5.1 install hostapd from source
 
-####5.1.0 Download the right source of hostapd depending on your WiFi dongle
+#### 5.1.0 Download the right source of hostapd depending on your WiFi dongle
 
 Follow only *one of the two following blocks of instructions (a or b)* depending on your dongle.
 
-#####5.1.0.a For the RTL8192 Wifi Dongle
+##### 5.1.0.a For the RTL8192 Wifi Dongle
 1. Download hostapd: wget https://github.com/jenssegers/RTL8188-hostapd/archive/v1.1.tar.gz
    1. See all releases: https://github.com/jenssegers/RTL8188-hostapd/releases
 1. tar -zxvf v1.1.tar.gz
 1. cd RTL8188-hostapd-1.1/hostapd
 
-#####5.1.0.b For the RT5370 Wifi Dongle
+##### 5.1.0.b For the RT5370 Wifi Dongle
 1. Look for the latest build of hostapd at http://w1.fi/hostapd/ (which is 2.6 at the time of writing)
 1. wget http://w1.fi/releases/hostapd-x.y.z.tar.gz
 1. tar -xzvf hostapd-x.y.z.tar.gz
@@ -176,7 +176,7 @@ Follow only *one of the two following blocks of instructions (a or b)* depending
 1. uncomment `#CONFIG_DRIVER_NL80211=y`
 1. uncomment `#CONFIG_LIBNL32=y`
 
-####5.2 Build the source, install, check configs
+#### 5.2 Build the source, install, check configs
 1. sudo make
 1. sudo make install
 1. `sudo nano /etc/init.d/hostapd` to make sure `DAEMON_SBIN` is pointing to the correct binary (e.g. your make installed installation may have gone to `/usr/local/bin/hostapd` rather than the default of `/usr/sbin`, which will affect the daemon starting on boot!)
@@ -185,7 +185,7 @@ Useful tip for debugging hostapd config: http://unix.stackexchange.com/a/123515
 Useful walkthroughs for working with additional dongles that don't fit the instructions above: https://wireless.wiki.kernel.org/en/users/Documentation/hostapd and http://askubuntu.com/questions/617973/fatal-error-netlink-genl-genl-h-no-such-file-or-directory/617991
 
 
-####5.3 Create `/etc/default/hostapd` to enable hostapd on boot
+#### 5.3 Create `/etc/default/hostapd` to enable hostapd on boot
 
 ```
 sudo nano /etc/default/hostapd
@@ -199,14 +199,14 @@ DAEMON_CONF="/etc/hostapd/hostapd.conf"
 DAEMON_OPTS="-dd"
 ```
 
-###5.4 Ensure it runs on boot:
+### 5.4 Ensure it runs on boot:
 
 ```
 sudo update-rc.d hostapd defaults
 sudo update-rc.d hostapd enable
 ```
 
-##6. Configure the Access Point
+## 6. Configure the Access Point
 
 1. Edit the DHCPD config file
 1. sudo nano /etc/dhcp/dhcpd.conf
@@ -230,7 +230,7 @@ subnet 192.168.0.0 netmask 255.255.255.0 {
 }
 ```
 
-##7. Setup IPv4 Forwarding
+## 7. Setup IPv4 Forwarding
 
 1. sudo nano /etc/default/isc-dhcp-server
 1. add line to the end of the file
@@ -240,7 +240,7 @@ subnet 192.168.0.0 netmask 255.255.255.0 {
 1. sudo nano /etc/sysctl.conf
 1. uncomment line starting with `#net.ipv4.ip_forward=1`
 
-##8. Configure Network Interface
+## 8. Configure Network Interface
 
 1. sudo ifdown wlan0
 1. sudo nano /etc/network/interfaces
@@ -260,22 +260,22 @@ address 192.168.0.1
 netmask 255.255.255.0
 ```
 
-##9. Configure Settings For Access Point Network
+## 9. Configure Settings For Access Point Network
 1. sudo nano /etc/hostapd/hostapd.conf
 1. edit line starting with `ssid=` to `ssid=LDLN`
 1. edit line starting with `wpa_passphrase=` to `wpa_passphrase=landline`
 
 Useful tip for debugging hostapd config: http://unix.stackexchange.com/a/123515
 
-##10. iptables Forwarding and Logging
+## 10. iptables Forwarding and Logging
 
-###10.0 Activate forwarding now
+### 10.0 Activate forwarding now
 ```
 sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
 sudo ifup wlan0
 ```
 
-###10.1 Turn the Pi into a router
+### 10.1 Turn the Pi into a router
 
 ```
 sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
@@ -283,32 +283,32 @@ sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -
 sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
 ```
 
-###10.2 Save the routing tables to disk
+### 10.2 Save the routing tables to disk
 ```
 sudo su
 iptables-save > /etc/iptables-up.rules
 exit
 ```
 
-###10.3 Check the iptables
+### 10.3 Check the iptables
 ```
 sudo su
 iptables-save
 exit
 ```
 
-##11. Start Services
+## 11. Start Services
 1. sudo service isc-dhcp-server start
 1. sudo service hostapd start
 
 **The Wi-Fi network `LDLN` should now be visible if you look for it**
 
-##12. Install LDLN Software Stack
+## 12. Install LDLN Software Stack
 
 See: https://github.com/LDLN/core/wiki/LDLN-Stack-Installation
 
 
-##13. Create Start Up Script
+## 13. Create Start Up Script
 
     sudo nano /etc/init.d/access-point.sh
 
@@ -350,7 +350,7 @@ service isc-dhcp-server start
         sudo /etc/init.d/access-point.sh
 
 
-##14. Change Hostname
+## 14. Change Hostname
 
 If you didn't already update the hostname in raspi-config in the earlier steps, you can do it here.
 
@@ -366,16 +366,17 @@ sudo /etc/init.d/hostname.sh
 sudo reboot
 ```
 
-##15. Final Cleanup
+## 15. Final Cleanup
 1. Reboot
 -- sudo shutdown -r now
 
 
 
-#Future Updates For This File
+# Future Updates For This File
 - Create instruction to download source files, copy them to the Pi and install locally.
 -- This will be a way to setup from a usb stick or a direct file copy so the Pi never needs to touch the internet itself
 
-#Notes
-##Sources
+# Notes
+
+## Sources
 http://raspberrypihq.com/how-to-turn-a-raspberry-pi-into-a-wifi-router/
