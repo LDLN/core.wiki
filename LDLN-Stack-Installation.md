@@ -128,10 +128,10 @@ Required Libraries:
 ```
 go get github.com/revel/revel
 go get github.com/revel/cmd/revel
-go get code.google.com/p/go.crypto/bcrypt
+go get golang.org/x/crypto/bcrypt
 go get github.com/nu7hatch/gouuid
 go get labix.org/v2/mgo
-go get code.google.com/p/go.net/websocket
+go get golang.org/x/net/websocket
 go get github.com/gorilla/websocket
 go get github.com/hashicorp/mdns
 go get github.com/revel/modules/static
