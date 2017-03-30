@@ -158,15 +158,22 @@ You might want to consider setting a custom size if you are creating a base imag
 
 #### 5.1.0 Download the right source of hostapd depending on your WiFi dongle
 
-Follow only *one of the two following blocks of instructions (a or b)* depending on your dongle.
+Follow only *one of the three following blocks of instructions (a, b, or c)* depending on your dongle.
 
-##### 5.1.0.a For the RTL8192 Wifi Dongle
+##### 5.1.0.a For Raspberry Pi 3 Built-In Wifi
+Adopted from this: https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/
+1. sudo apt-get install hostapd
+1. sudo nano /etc/dhcpcd.conf
+1. Add to the bottom of the file (but ABOVE any 'INTERFACE' line): ```denyinterfaces wlan0```
+
+
+##### 5.1.0.b For the RTL8192 Wifi Dongle
 1. Download hostapd: wget https://github.com/jenssegers/RTL8188-hostapd/archive/v1.1.tar.gz
    1. See all releases: https://github.com/jenssegers/RTL8188-hostapd/releases
 1. tar -zxvf v1.1.tar.gz
 1. cd RTL8188-hostapd-1.1/hostapd
 
-##### 5.1.0.b For the RT5370 Wifi Dongle
+##### 5.1.0.c For the RT5370 Wifi Dongle
 1. Look for the latest build of hostapd at http://w1.fi/hostapd/ (which is 2.6 at the time of writing)
 1. wget http://w1.fi/releases/hostapd-x.y.z.tar.gz
 1. tar -xzvf hostapd-x.y.z.tar.gz
@@ -260,10 +267,56 @@ address 192.168.0.1
 netmask 255.255.255.0
 ```
 
+For Raspberry Pi 3 you may try adding the following lines
+```
+network 192.168.0.0
+broadcast 192.168.0.255
+```
+
 ## 9. Configure Settings For Access Point Network
 1. sudo nano /etc/hostapd/hostapd.conf
 1. edit line starting with `ssid=` to `ssid=LDLN`
 1. edit line starting with `wpa_passphrase=` to `wpa_passphrase=landline`
+
+For Raspberry Pi 3 it may work to look like this
+
+```
+# This is the name of the WiFi interface we configured above
+interface=wlan0
+
+# Use the nl80211 driver with the brcmfmac driver
+driver=nl80211
+
+# This is the name of the network
+ssid=Pi3-AP
+
+# Use the 2.4GHz band
+hw_mode=g
+
+# Use channel 6
+channel=6
+
+# Enable 802.11n
+ieee80211n=1
+
+# Enable WMM
+wmm_enabled=1
+
+# Enable 40MHz channels with 20ns guard interval
+ht_capab=[HT40][SHORT-GI-20][DSSS_CCK-40]
+
+# Accept all MAC addresses
+macaddr_acl=0
+
+# Use WPA authentication
+auth_algs=1
+
+# Use WPA2
+wpa=2
+
+# The network passphrase
+wpa_passphrase=landline
+```
 
 Useful tip for debugging hostapd config: http://unix.stackexchange.com/a/123515
 
