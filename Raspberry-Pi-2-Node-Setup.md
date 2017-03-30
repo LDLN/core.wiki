@@ -337,6 +337,9 @@ ifup eth0
 
 # start dhcp
 service isc-dhcp-server start
+
+# restore iptables
+iptables-restore < /etc/iptables-up.rules
 ```
 
  - Make executable and add to startup:
