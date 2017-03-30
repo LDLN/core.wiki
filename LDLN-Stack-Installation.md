@@ -186,7 +186,22 @@ If you are running Raspian Jessie, you can “apt-get install mongodb”.  This 
 
 MongoDb will need to be installed on the same host as the LDLN stack.  There are many ways to do it. See: http://docs.mongodb.org/manual/installation/.  Journaling must be enabled for MongoDB to recover after a hard shutdown (which is usually the case for Raspberry Pis).
 
-*NOTE:* these steps don't include journaling mentioned above. After a hard shutdown you'll have to delete the mongodb.lock file to restart the server.
+*NOTE:* If there's issues running the mongo server (check it with ```sudo service mongodb status```), delete the mongodb.lock file and try restarting the server. If that fixes it, it may be that journaling has screwed up.
+
+_Note:_ for these two steps at the portion where you edit the ```mongodb.service``` file use the following to enable journaling instead of what's in the tutorial:
+
+```
+[Unit]
+Description=High-performance, schema-free document-oriented database
+After=network.target
+
+[Service]
+User=mongodb
+ExecStart=/usr/bin/mongod --quiet --config /etc/mongodb.conf --journal
+
+[Install]
+WantedBy=multi-user.target
+```
 
 ### Installing MongoDB 3.09 Raspberry Pi 2/3:
 http://andyfelong.com/2016/01/mongodb-3-0-9-binaries-for-raspberry-pi-2-jessie/
