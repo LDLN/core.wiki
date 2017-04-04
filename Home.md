@@ -75,6 +75,7 @@ Utilities: modules to assist in common tasks in the system and the development o
 
 Hit us up at:
 
+- Hangouts: [Monthly Open Office Hours](https://github.com/LDLN/core/wiki/Partnerships,-Product-Management,-and-Feature-Requests#connecting-with-the-ldln-core-team)
 - Web:      [LDLN.co](http://ldln.co)
 - GitHub:   [LDLN](https://github.com/ldln)
 - Twitter:  [@LandlinePH](https://twitter.com/landlineph)
