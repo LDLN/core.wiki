@@ -1,10 +1,12 @@
 ## Connecting with the LDLN Core Team
 
-Beginning in late April, 2017, LDLN will start to hold open monthly 'office hours' sessions for those interested in hearing more, viewing a demo, submitting or elaborating on requests, etc:
+Beginning in late April, 2017, LDLN will start to hold monthly one-hour 'open office hours' sessions for those interested in hearing more, viewing a demo, submitting or elaborating on requests, etc:
 
+- The office hours will be held on the 2nd Wednesday of each month, at 12:00pm Eastern Time.
 - "Open" here means that the office hours sessions occur via a platform that allows for any member of the public to join (e.g. a public Google Hangout). A [static link to the meeting](https://plus.google.com/hangouts/_/calendar/dTVsajNoMm81ODFyY3Zlb2d1dnY5b2VidXNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ.4vvtnh5rae3h8kqv2ivupd8t8c?authuser=0) is published and maintained here.
 - Whenever practical, individuals and organizations should be invited to submit feature requests via github projects per the guidelines below.
-- Any further notes from each meeting must be captured (by an individual from the LDLN core team, identified at the beginning of the meeting) and published on a github repo.
+- Meeting minutes must be captured by an individual from the LDLN core team (identified at the beginning of the meeting) and published for future reference.
+- In order to respect attendees' time and privacy, follow-up calls may be scheduled with the LDLN Core Team to discuss any sensitive materials, or to dive more deeply into a specific topic.
 
 ## Features and Partnership Request Process
 
