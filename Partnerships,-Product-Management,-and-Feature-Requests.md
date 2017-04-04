@@ -16,7 +16,9 @@ LDLN's Core Team holds monthly one-hour 'open office hours' sessions for those i
 
 3. These use case requests will be captured in the "[LDLN Core Team: Priority Use Cases](https://github.com/orgs/LDLN/projects/1)" github project.
 
-4. LDLN's core team will hold sprint meetings every 2 weeks to discuss the following agenda items: 
+## Incorporation of Requests into LDLN Core
+
+LDLN's core team will hold sprint meetings every 2 weeks to discuss the following agenda items: 
   
     - **Progress**: review the last sprint's prioritized use cases 
       - Demo *completed* items: core team verifies the results meet expectations and item can be considered complete (i.e. the use case's `[description of real-world effect]` is achieved) 
