@@ -2,9 +2,8 @@
 
 Beginning in late April, 2017, LDLN will start to hold monthly one-hour 'open office hours' sessions for those interested in hearing more, viewing a demo, submitting or elaborating on requests, etc:
 
-- The office hours will be held on the 2nd Wednesday of each month, at 12:00pm Eastern Time.
-- "Open" here means that the office hours sessions occur via a platform that allows for any member of the public to join (e.g. a public Google Hangout). 
-- This [static link to the meeting](https://plus.google.com/hangouts/_/calendar/dTVsajNoMm81ODFyY3Zlb2d1dnY5b2VidXNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ.4vvtnh5rae3h8kqv2ivupd8t8c?authuser=0) will be published and maintained here, and you can [click here to add the event to your calendar](https://calendar.google.com/calendar/event?action=TEMPLATE&amp;tmeid=NHZ2dG5oNXJhZTNoOGtxdjJpdnVwZDh0OGNfMjAxNzA1MTBUMTYwMDAwWiB1NWxqM2gybzU4MXJjdmVvZ3V2djlvZWJ1c0Bn&amp;tmsrc=u5lj3h2o581rcveoguvv9oebus%40group.calendar.google.com).
+- The office hours will be held on the 2nd Wednesday of each month, at 12:00pm Eastern Time ([Click here to add the event to your calendar](https://calendar.google.com/calendar/event?action=TEMPLATE&amp;tmeid=NHZ2dG5oNXJhZTNoOGtxdjJpdnVwZDh0OGNfMjAxNzA1MTBUMTYwMDAwWiB1NWxqM2gybzU4MXJjdmVvZ3V2djlvZWJ1c0Bn&amp;tmsrc=u5lj3h2o581rcveoguvv9oebus%40group.calendar.google.com))
+- "Open" here means that the office hours sessions occur via a platform that allows for any member of the public to join (e.g. a public Google Hangout).
 - Whenever practical, individuals and organizations should be invited to submit feature requests via github projects per the guidelines below.
 - Meeting minutes must be captured by an individual from the LDLN core team (identified at the beginning of the meeting) and published for future reference.
 - In order to respect attendees' time and privacy, follow-up calls may be scheduled with the LDLN Core Team to discuss any sensitive materials, or to dive more deeply into a specific topic.
