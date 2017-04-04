@@ -18,12 +18,29 @@ Beginning in late April, 2017, LDLN will start to hold open monthly 'office hour
 
 4. LDLN's core team will hold sprint meetings every 2 weeks to discuss the following agenda items: 
   
-    - Progress on the last sprint's prioritized use cases.
-    - Lessons that came out of the previous sprint.
-    - Review of the github projects status, and prioritization of any new items against existing items.
-    - Selection of one use case to focus on for the sprint, including the LDLN core members responsible for the execution of this use case, and breakdown of the selected use case into subtasks.
-    - Any other new business from office hours or periphery discussions.
-    - Any decisions or progress made by the LDLN core team during the sprint meetings must be published to the github ecosystem.
+    - **Progress**: review the last sprint's prioritized use cases 
+      - Demo *completed* items: core team verifies the results meet expectations and item can be considered complete (i.e. the use case's `[description of real-world effect]` is achieved) 
+      - For *incomplete* items, determine if:
+        - Further work is needed
+        - Change in strategy is required
+        - Follow-up tickets need to be added to the backlog
+        - Initiative should be killed
+    - **Retrospective**: lessons that came out of the previous sprint:
+      - Is there a more efficient way we could have done something?  
+      - How is the current process working out?  
+      - How could we have worked better to achieve the criteria?
+      - What should we stop, start, or continue doing? 
+    - **Creation**: New business from office hours or periphery discussions should be added to the github project
+      - Define acceptance criteria ("definition of done"), which should be realistically achievable and objectively verifiable or measurable.
+    - **Prioritization**: Review of the github project
+      - Columns of github project should be organized in order of decreasing priority (top is highest priority).
+    - **Selection** of one use case to focus on for the sprint
+      - Refine the selected use case into subtasks
+      - Define LDLN core members responsible for the execution of this use case
+      - Commit to meeting this use case's acceptance criteria by the next sprint meeting, and be ready for a demo
+        - If the item is too large to be demo-able by next meeting, we should break the item down into smaller items or iterations, each with acceptance criteria and dod.  
+        - Avoid waterfall iterations (design by sprint 1, dev sprint 2, test sprint 3), and strive toward smaller proof-of-concept iterations that still bring demoable end-value, until we can complete the larger initiative. 
+    - **Publication**: Any decisions or progress made by the LDLN core team during the sprint meetings must be published to the github ecosystem.
 
 ## List of Core Operational Principles
 
