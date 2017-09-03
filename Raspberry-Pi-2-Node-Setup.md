@@ -174,6 +174,7 @@ Adopted from this: https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-acces
 1. cd RTL8188-hostapd-1.1/hostapd
 
 ##### 5.1.0.c For the RT5370 Wifi Dongle
+1. sudo apt-get install libnl-3-dev libnl-genl-3-dev
 1. Look for the latest build of hostapd at http://w1.fi/hostapd/ (which is 2.6 at the time of writing)
 1. wget http://w1.fi/releases/hostapd-x.y.z.tar.gz
 1. tar -xzvf hostapd-x.y.z.tar.gz
