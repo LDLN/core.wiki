@@ -279,6 +279,27 @@ broadcast 192.168.0.255
 1. edit line starting with `ssid=` to `ssid=LDLN`
 1. edit line starting with `wpa_passphrase=` to `wpa_passphrase=landline`
 
+If the hostapd.conf doesn't exist:
+1. sudo mkdir /etc/hostapd
+1. sudo nano /etc/hostapd/hostapd.conf
+1. replace it with the following
+
+```
+interface=wlan0
+driver=nl80211
+ssid=LDLN
+hw_mode=g
+channel=6
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=2
+wpa_passphrase=My_Passphrase
+wpa_key_mgmt=WPA-PSK
+#wpa_pairwise=TKIP    # You better do not use this weak encryption (only used by $
+rsn_pairwise=CCMP
+```
+
 For Raspberry Pi 3 it may work to look like this
 
 ```
