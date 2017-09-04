@@ -4,7 +4,7 @@ This document provides step-by-step instructions on configuring a Raspberry Pi 2
 
 **This list assumes you're using a Mac, something like OS X 10.8+. Using Windows or Linux shouldn't be a big difference.**
 
-** A lot of these instructions are weird with the newest version of Rasbian based on Debian Stretch. Notes below where it should be slightly different.**
+**A lot of these instructions are weird with the newest version of Rasbian based on Debian Stretch. Notes below where it should be slightly different.**
 
 ## 1. Requirements
 
