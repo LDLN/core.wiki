@@ -381,6 +381,14 @@ iptables-save
 exit
 ```
 
+### 10.4 Make iptables persistant
+```sudo apt-get install iptables-persistent```
+It will then ask you if you want to save current settings, say 'yes'
+
+If you need to resave tables you can do this
+```sudo netfilter-persistent save```
+
+
 ## 11. Start Services
 1. sudo service isc-dhcp-server start
 1. sudo service hostapd start
@@ -421,9 +429,6 @@ ifup eth0
 
 # start dhcp
 service isc-dhcp-server start
-
-# restore iptables
-iptables-restore < /etc/iptables-up.rules
 ```
 
  - Make executable and add to startup:
