@@ -442,7 +442,7 @@ Then configure `/etc/avahi/services/ldln.service`:
   <service-group>
           <name replace-wildcards="yes">LDLN Basestation on %h</name>
           <service>
-                  <type>_http._tcp</type>
+                  <type>_ldln._tcp</type>
                   <port>8080</port>
           </service>
   </service-group>
