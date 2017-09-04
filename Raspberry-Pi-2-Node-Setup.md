@@ -150,7 +150,7 @@ You might want to consider setting a custom size if you are creating a base imag
 
 ### 4.4 Revert To Old Network Style
 
-**Debian Stretched decided to make network device names dependent on MAC addresses. This is dumb unless you're running large servers with a lot of ethernet interfaces. Since everything breaks otherwise we change it back here.
+**Debian Stretched decided to make network device names dependent on MAC addresses. This is dumb unless you're running large servers with a lot of ethernet interfaces. Since everything breaks otherwise we change it back here.**
 
 1. sudo nano /boot/cmdline.txt
 1. add ```net.ifnames=0``` to the end of the top line
