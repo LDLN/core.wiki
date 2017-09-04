@@ -452,6 +452,7 @@ Restart avahi daemon:
 
   sudo /etc/init.d/avahi-daemon restart
 
+You can scan for this service from your Mac ```dns-sd -B _services._dns-sd._udp```
 
 ## Create Start Up Script
 
