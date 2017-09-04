@@ -37,6 +37,8 @@ These are instructions for installing go1.4.2 on a raspberry pi.
 
 *Note: depending on your pi's internet connection, it may be faster to download to your laptop and sftp onto the pi for the next step.*
 
+*You should probably go here: https://golang.org/dl/ and download the most recent version under ARMv6*
+
 ```
 cd
 wget http://dave.cheney.net/paste/go1.4.2.linux-arm~multiarch-armv6-1.tar.gz
