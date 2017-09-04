@@ -4,6 +4,8 @@ This document provides step-by-step instructions on configuring a Raspberry Pi 2
 
 **This list assumes you're using a Mac, something like OS X 10.8+. Using Windows or Linux shouldn't be a big difference.**
 
+** A lot of these instructions are weird with the newest version of Rasbian based on Debian Stretch. Notes below where it should be slightly different.**
+
 ## 1. Requirements
 
 - OS X Computer with Ethernet port
@@ -23,7 +25,6 @@ _TODO_
 1. Download ApplePi-Baker: http://www.tweaking4all.com/downloads/raspberrypi/ApplePi-Baker.zip
 -- This will allow you to flash the image easily, there's a few different ways, this is the easiest
 1. Flash the image to the card using the `IMG Recipe` section of the ApplePi-Baker UI, do NOT use the `NOOBS Recipe` section
-
 
 ## 3. Connecting to the Pi to Configure
 
@@ -147,6 +148,14 @@ https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-par
 
 You might want to consider setting a custom size if you are creating a base image.
 
+### 4.4 Revert To Old Network Style
+
+**Debian Stretched decided to make network device names dependent on MAC addresses. This is dumb unless you're running large servers with a lot of ethernet interfaces. Since everything breaks otherwise we change it back here.
+
+1. sudo nano /boot/cmdline.txt
+1. add ```net.ifnames=0``` to the end of the top line
+1. sudo reboot now
+
 ## 5. Install Packages
 
 ### 5.0 Update apt and install dependencies
@@ -173,7 +182,7 @@ Adopted from this: https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-acces
 1. tar -zxvf v1.1.tar.gz
 1. cd RTL8188-hostapd-1.1/hostapd
 
-##### 5.1.0.c For the RT5370 Wifi Dongle
+##### 5.1.0.c For the RT5370 Wifi Dongle (The 'Wi-Pi' from Element 14 is this)
 1. sudo apt-get install libnl-3-dev libnl-genl-3-dev
 1. Look for the latest build of hostapd at http://w1.fi/hostapd/ (which is 2.6 at the time of writing)
 1. wget http://w1.fi/releases/hostapd-x.y.z.tar.gz
