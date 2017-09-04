@@ -252,7 +252,7 @@ subnet 192.168.0.0 netmask 255.255.255.0 {
 1. sudo nano /etc/default/isc-dhcp-server
 1. add line to the end of the file
 
-          INTERFACES="wlan0"
+          INTERFACES="wlan0" __(this may be INTERFACESv4="wlan0")__
 
 1. sudo nano /etc/sysctl.conf
 1. uncomment line starting with `#net.ipv4.ip_forward=1`
